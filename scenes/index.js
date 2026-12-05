@@ -7,7 +7,7 @@ export const SCENES = [
   // Phase 1 — 2D
   { id: 'matrix-rain', title: 'Matrix Rain', phase: 1, file: './matrix-rain.js' },
   { id: 'campfire', title: 'Campfire', phase: 1, file: './campfire.js' },
-  // { id: 'aurora', title: 'Aurora', phase: 1, file: './aurora.js' },
+  { id: 'aurora', title: 'Aurora', phase: 1, file: './aurora.js' },
   // { id: 'string-lights', title: 'String Lights', phase: 1, file: './string-lights.js' },
   // Phase 2 — 2.5D
   // { id: 'night-forest', title: 'Night Forest', phase: 2, file: './night-forest.js' },
