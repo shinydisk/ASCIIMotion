@@ -121,8 +121,10 @@ Goal: master ramps, colour, noise motion, particles, trails, curves.
 Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
 - [x] `night-forest` — 4+ parallax layers of trees, fog between layers, slow camera pan
 - [x] `underwater` — caustics on the sea floor, god rays, drifting particles (prepares `whales`)
-- [ ] `treehouse` ★ — big tree with dense foliage (noise blobs + leaf ramp), wooden cabin with
-      a lit window, ladder, string lights, fireflies, full moon, grass. Reference: user's screenshot.
+- [x] `treehouse` ★ — big cherry tree in bloom (pink sakura palette, dense foliage from noise blobs,
+      lit from above, letter-drawn trunk that forks), a wooden cabin with a lit window nested in the
+      branches, ladder, string lights, fireflies, full moon, falling petals, a disc of petals on the
+      ground. Reference: user's screenshot (pink ASCII cherry tree).
 
 ### Phase 3 — true 3D
 Goal: projection, z-buffer, lighting, then raymarched SDF scenes.

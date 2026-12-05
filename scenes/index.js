@@ -20,7 +20,8 @@ export const SCENES = [
     blurb: 'Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.' },
   { id: 'underwater', title: 'Underwater Light', phase: 2, file: './underwater.js',
     blurb: 'Slanted god rays, a rippling surface, caustics, seaweed and a passing school of fish.' },
-  // { id: 'treehouse', title: 'Treehouse', phase: 2, file: './treehouse.js' },
+  { id: 'treehouse', title: 'Treehouse', phase: 2, file: './treehouse.js',
+    blurb: 'A cherry tree in bloom with a lit cabin, a ladder, string lights and falling petals.' },
   // Phase 3 — 3D
   // { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js' },
   // { id: 'mesh', title: 'Mesh', phase: 3, file: './mesh.js' },

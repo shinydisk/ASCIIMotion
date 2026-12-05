@@ -79,17 +79,23 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   <sub>Slanted god rays, a rippling surface, caustics, seaweed and a passing school of fish.</sub>
 </p>
 <br />
-<p align="center"><sub><i>next: treehouse</i></sub></p>
+<p align="center">
+  <img src="showroom/treehouse.gif" alt="Treehouse" width="820" />
+</p>
+<p align="center">
+  <b>Treehouse</b><br />
+  <sub>A cherry tree in bloom with a lit cabin, a ladder, string lights and falling petals.</sub>
+</p>
+<br />
 
 ### Phase 3 · 3D
 
-<p align="center"><sub><i>Coming soon.</i></sub></p>
+<p align="center"><sub><i>next: shaded-sphere</i></sub></p>
 
 ### Coming next
 
 | Phase | Scenes |
 |---|---|
-| 2 · 2.5D | **`treehouse`** |
 | 3 · 3D | `shaded-sphere` · `mesh` · **`whales`** · `sdf-room` · **`gramophone`** |
 
 ---
