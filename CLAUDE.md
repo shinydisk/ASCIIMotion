@@ -115,7 +115,7 @@ Goal: master ramps, colour, noise motion, particles, trails, curves.
 - [x] `matrix-rain` — glyph streams, head brighter than tail, trails with `persist` + `grid.fade`
 - [x] `campfire` — classic heat-buffer fire, embers rising on noise, warm light on the ground
 - [x] `aurora` — layered noise curtains, vertical streaks, slow colour shifts, reflection in a lake
-- [ ] `string-lights` — `hang()` catenary between posts, bulbs flicker, light pools under them
+- [x] `string-lights` — `hang()` catenary between posts, bulbs flicker, light pools under them
 
 ### Phase 2 — 2.5D (layers, parallax, depth buffer, composition)
 Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.

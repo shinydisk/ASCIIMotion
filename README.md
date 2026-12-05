@@ -49,9 +49,13 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   </tr>
   <tr>
     <td width="50%" align="center">
-      <sub><i>next: string-lights</i></sub>
+      <img src="showroom/string-lights.gif" alt="String Lights" width="100%" /><br />
+      <b>String Lights</b><br />
+      <sub>Flickering bulbs on swaying wires, warm pools of light on the lawn.</sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <sub><i>Phase 1 complete — next: night-forest (2.5D)</i></sub>
+    </td>
   </tr>
 </table>
 
@@ -67,7 +71,6 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 
 | Phase | Scenes |
 |---|---|
-| 1 · 2D | `string-lights` |
 | 2 · 2.5D | `night-forest` · `underwater` · **`treehouse`** |
 | 3 · 3D | `shaded-sphere` · `mesh` · **`whales`** · `sdf-room` · **`gramophone`** |
 

@@ -75,7 +75,7 @@ _Dernière mise à jour : 2026-12-05_
 | Phase | Fait | À venir |
 |---|---|---|
 | 0 · Moteur | ✅ grille, atlas, bloom, runner, bruit, outils, galerie, panneau de code | — |
-| 1 · 2D | `fireflies`, `matrix-rain`, `campfire`, `aurora` | `string-lights` |
+| 1 · 2D | ✅ `fireflies`, `matrix-rain`, `campfire`, `aurora`, `string-lights` | — |
 | 2 · 2.5D | — | `night-forest` → `underwater` → `treehouse` ★ |
 | 3 · 3D | — | `shaded-sphere` → `mesh` → `whales` ★ → `sdf-room` → `gramophone` ★ |
 
