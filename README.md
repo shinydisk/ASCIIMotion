@@ -1,6 +1,6 @@
 <div align="center">
 
-# ascii-motion
+# ASCII Motion
 
 **Animated ASCII art, rendered character by character.**
 Coloured glyphs, real lighting, a touch of bloom — from 2D meadows to raymarched 3D.
