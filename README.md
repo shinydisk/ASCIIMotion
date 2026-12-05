@@ -48,13 +48,10 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center">
-      <img src="showroom/string-lights.gif" alt="String Lights" width="100%" /><br />
+    <td colspan="2" align="center">
+      <img src="showroom/string-lights.gif" alt="String Lights" width="50%" /><br />
       <b>String Lights</b><br />
       <sub>Flickering bulbs on swaying wires, warm pools of light on the lawn.</sub>
-    </td>
-    <td width="50%" align="center">
-      <sub><i>Phase 1 complete — next: night-forest (2.5D)</i></sub>
     </td>
   </tr>
 </table>

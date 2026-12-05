@@ -12,7 +12,9 @@ Finalise the scene: $ARGUMENTS
    (or re-run `npm run shot -- <id> --t <start+2>` and compare).
 4. Update `README.md` → section **Showroom**: add the scene in the table of its phase,
    keeping the existing layout (GIF cell + title + one-line description). Remove the scene
-   from the "Coming next" list if it is there.
+   from the "Coming next" list if it is there. Then check **every** phase table: remove any
+   `next: …` placeholder cell that is now stale (e.g. left in a finished phase). When a
+   finished phase has an odd number of scenes, centre the last one with `colspan="2"`.
 5. In `CLAUDE.md`, tick the scene `[x]` in the roadmap. If it was the last scene of a phase,
    say so and announce the next phase.
 6. Update the "Current state" table and date in `docs/OVERVIEW.md` **and** `docs/OVERVIEW.fr.md`.
