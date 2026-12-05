@@ -112,7 +112,7 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done.
 ### Phase 1 — 2D foundations (no depth, no projection)
 Goal: master ramps, colour, noise motion, particles, trails, curves.
 - [x] `fireflies` — stars, moon + halo, hills, swaying grass, fireflies lighting the grass
-- [ ] `matrix-rain` — glyph streams, head brighter than tail, trails with `persist` + `grid.fade`
+- [x] `matrix-rain` — glyph streams, head brighter than tail, trails with `persist` + `grid.fade`
 - [ ] `campfire` — classic heat-buffer fire, embers rising on noise, warm light on the ground
 - [ ] `aurora` — layered noise curtains, vertical streaks, slow colour shifts, reflection in a lake
 - [ ] `string-lights` — `hang()` catenary between posts, bulbs flicker, light pools under them

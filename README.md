@@ -30,8 +30,16 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
       <sub>Moonlit meadow — swaying grass lit by wandering fireflies.</sub>
     </td>
     <td width="50%" align="center">
-      <sub><i>next: matrix-rain</i></sub>
+      <img src="showroom/matrix-rain.gif" alt="Matrix Rain" width="100%" /><br />
+      <b>Matrix Rain</b><br />
+      <sub>Glyph streams at three depths — bright heads, living green trails.</sub>
     </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <sub><i>next: campfire</i></sub>
+    </td>
+    <td width="50%"></td>
   </tr>
 </table>
 
@@ -47,7 +55,7 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 
 | Phase | Scenes |
 |---|---|
-| 1 · 2D | `matrix-rain` · `campfire` · `aurora` · `string-lights` |
+| 1 · 2D | `campfire` · `aurora` · `string-lights` |
 | 2 · 2.5D | `night-forest` · `underwater` · **`treehouse`** |
 | 3 · 3D | `shaded-sphere` · `mesh` · **`whales`** · `sdf-room` · **`gramophone`** |
 
