@@ -10,5 +10,6 @@ Review the scene `$ARGUMENTS` against `CLAUDE.md` without changing anything yet:
 - Hot loops: allocations per cell/frame, uncached `grid.glyph()` calls, string building.
 - Art direction: light sources, palette, contrast, depth cues, motion quality.
 - One-line "idea" comments above each function.
+- Docs: `docs/OVERVIEW.md` and `docs/OVERVIEW.fr.md` reflect the current state and match each other.
 
 Give me a short list of issues ranked by impact, each with the fix you propose. Wait for my go.

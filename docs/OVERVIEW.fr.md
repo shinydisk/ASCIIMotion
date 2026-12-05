@@ -1,0 +1,82 @@
+# ASCII Motion — Vue d'ensemble du projet
+
+> 🇬🇧 English version: [OVERVIEW.md](OVERVIEW.md) — les deux fichiers doivent rester synchronisés.
+
+## De quoi il s'agit
+
+**ASCII Motion** affiche des **scènes animées en art ASCII**, caractère par caractère, dans un
+`<canvas>` : chaque glyphe a sa propre couleur, les scènes ont des sources de lumière colorées,
+et une passe de *bloom* fait rayonner les cellules lumineuses. Le projet grandit **de la 2D vers
+la vraie 3D, une phase à la fois**, jusqu'à des scènes ambitieuses comme `treehouse`, `whales`
+et `gramophone`.
+
+## Stack
+
+- JavaScript pur (modules ES), sans framework, sans bundler, sans dépendance à l'exécution.
+- Dépendances de développement uniquement : `playwright` (captures / perf) et `gifenc` (export GIF).
+- Se lance en ouvrant `view.html?scene=<id>` via le serveur statique (`npm run dev`).
+
+## Fonctionnement
+
+```
+scene.update(t, dt)  →  scene.render(grid)  →  grid.render()
+  fait bouger            écrit les cellules      atlas de glyphes → pixels → bloom
+```
+
+- **La luminosité choisit le caractère** (une *ramp* comme ` .:-=+*#%@`), **la lumière choisit la couleur**.
+- Chaque caractère est dessiné une seule fois dans un **atlas de glyphes** ; à chaque image, on
+  copie seulement des masques dans un buffer de pixels, puis on ajoute un bloom peu coûteux.
+- L'aléatoire et le bruit sont **seedés** (graine fixe) : captures et GIF sont reproductibles.
+
+## Moteur (`engine/`)
+
+| Fichier | Rôle |
+|---|---|
+| `grid.js` | `AsciiGrid` : tableaux typés (glyphe, R, G, B, profondeur), atlas de glyphes, bloom |
+| `loop.js` | `createRunner()` : dimensionnement, temps, update/render, mode capture, stats |
+| `shading.js` | ramps (`RAMPS`, `compileRamp`, `rampGlyph`), `shade`, palettes, `hex()` |
+| `noise.js` | `rng` seedé, `hash2`, `createNoise` → `n1/n2/n3/fbm2` |
+| `math.js` | `clamp/mix/smoothstep`, `hang()` (courbe qui pend), `line()`, `slopeChar()` |
+| `math3d.js` | vecteurs, `camera()`, SDF, `raymarch()`, `sdfNormal()`, `softShadow()` (phase 3) |
+| `codepanel.js` | panneau façon éditeur affichant le code source de la scène (`code=1`) |
+
+## Scènes (`scenes/`)
+
+Un fichier par scène, `scenes/<id>.js`, qui exporte `id, title, phase, options, init, update, render`,
+enregistré dans `scenes/index.js` dans l'ordre du roadmap. Règles : jamais de `Math.random()`
+(utiliser `rand` / `noise` seedés), aucun dessin dans `update`, aucun accès au canvas, distances
+horizontales multipliées par `grid.aspect`, aucune allocation dans les boucles critiques, un
+commentaire d'une ligne expliquant l'idée au-dessus de chaque fonction.
+Point de départ : `scenes/_template.js`.
+
+## Outils
+
+| Commande | Résultat |
+|---|---|
+| `npm run dev` | serveur statique sur http://localhost:5173 (galerie + viewer) |
+| `npm run shot -- <id> [--t 3]` | une image → `out/shots/<id>.png`, ms/image, erreurs console |
+| `npm run gif -- <id> [--seconds 4 --fps 20 --scale 1]` | GIF déterministe → `showroom/<id>.gif` |
+| `npm run perf [-- <id>]` | coût CPU par image à 200×120 cellules (budget : **≤ 8 ms**) |
+
+Touches du viewer : `espace` pause · `g` glow · `c` panneau de code · `r` redémarrer · `s` PNG.
+
+## Travailler avec Claude Code
+
+- `CLAUDE.md` fait foi : règles, budget de performance, direction artistique, roadmap.
+- Commandes : `/new-scene [id]` (plan + construction + boucle de vérification visuelle),
+  `/check <id>` (revue selon les règles), `/showroom <id>` (GIF, README, roadmap coché, commit).
+- Après chaque changement visuel : `npm run shot`, regarder le PNG, itérer.
+- Règle de passage : une phase ne commence que quand toutes les scènes de la précédente sont finies.
+
+## État actuel
+
+_Dernière mise à jour : 2026-12-05_
+
+| Phase | Fait | À venir |
+|---|---|---|
+| 0 · Moteur | ✅ grille, atlas, bloom, runner, bruit, outils, galerie, panneau de code | — |
+| 1 · 2D | `fireflies` | `matrix-rain` → `campfire` → `aurora` → `string-lights` |
+| 2 · 2.5D | — | `night-forest` → `underwater` → `treehouse` ★ |
+| 3 · 3D | — | `shaded-sphere` → `mesh` → `whales` ★ → `sdf-room` → `gramophone` ★ |
+
+Version du moteur : **0.1.0** (voir le changelog dans `CLAUDE.md`).

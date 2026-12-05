@@ -15,4 +15,5 @@ Finalise the scene: $ARGUMENTS
    from the "Coming next" list if it is there.
 5. In `CLAUDE.md`, tick the scene `[x]` in the roadmap. If it was the last scene of a phase,
    say so and announce the next phase.
-6. Commit everything with: `scene: <id> — <one line description>`.
+6. Update the "Current state" table and date in `docs/OVERVIEW.md` **and** `docs/OVERVIEW.fr.md`.
+7. Commit everything with: `scene: <id> — <one line description>`.

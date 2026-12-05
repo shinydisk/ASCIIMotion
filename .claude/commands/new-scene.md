@@ -13,7 +13,8 @@ Requested: $ARGUMENTS
    first and wait for my answer.
 3. Write a short plan (3–6 bullets: layers, motion, palette, techniques, engine changes if any).
 4. Copy `scenes/_template.js` to `scenes/<id>.js`, register it in `scenes/index.js`,
-   mark it `[~]` in the roadmap.
+   mark it `[~]` in the roadmap. If you change the engine or tools, update
+   `docs/OVERVIEW.md` and `docs/OVERVIEW.fr.md` accordingly.
 5. Build it, then run the mandatory visual check loop (`npm run shot -- <id>`, read the PNG,
    iterate) and `npm run perf -- <id>`.
 6. When it looks right, show me the screenshot path and summarise what you did. Do not record

@@ -99,6 +99,7 @@ scene.update(t, dt)  →  scene.render(grid)  →  grid.render()
 
 Techniques per phase (particles, parallax, depth buffer, projection, raymarching…) are in
 [`docs/TECHNIQUES.md`](docs/TECHNIQUES.md).
+A full project overview is available in [English](docs/OVERVIEW.md) and [French](docs/OVERVIEW.fr.md).
 
 ## Project structure
 
@@ -112,6 +113,7 @@ ascii-motion/
 ├── scenes/              one file per scene + registry + template
 ├── tools/               serve, shot, gif, perf
 ├── docs/TECHNIQUES.md   how each effect is built
+├── docs/OVERVIEW*.md    project overview, EN + FR
 └── showroom/            the GIFs above
 ```
 

@@ -11,6 +11,7 @@ before any change; it is the source of truth for scope, rules and progress.
 - Dev-only deps: `playwright` (screenshots / perf), `gifenc` (GIF export). Nothing else
   without asking the user first.
 - All code, file names, comments and commit messages in **English**.
+  Single exception: `docs/OVERVIEW.fr.md`, the French twin of `docs/OVERVIEW.md`.
 
 ## Commands
 | Command | What it does |
@@ -38,6 +39,7 @@ tools/              serve, shot, gif, perf (Node + Playwright)
 showroom/           committed GIFs, one per finished scene (used by README + gallery)
 out/                scratch output (screenshots), git-ignored
 docs/TECHNIQUES.md  how each technique works, by phase — read the relevant section first
+docs/OVERVIEW.md    project overview (EN) + docs/OVERVIEW.fr.md (FR) — keep both in sync
 ```
 
 ## Scene contract
@@ -95,6 +97,7 @@ After **any** visual change:
 - [ ] screenshot reviewed at two different times (`--t 2` and `--t 6`)
 - [ ] `npm run gif -- <id>` → `showroom/<id>.gif` under ~8 MB (use `--scale`, shorter clip)
 - [ ] README showroom table updated (see `/showroom` command)
+- [ ] `docs/OVERVIEW.md` + `docs/OVERVIEW.fr.md` "Current state" updated
 - [ ] roadmap checkbox below ticked, then one commit: `scene: <id> — <one line>`
 
 ## Roadmap — work strictly in order
@@ -131,6 +134,15 @@ Goal: projection, z-buffer, lighting, then raymarched SDF scenes.
 - [ ] `gramophone` ★ — SDF gramophone on a table, spinning vinyl with anisotropic sheen,
       lamp light, the grooves drawn with the characters of its own source code (`codeGroove`).
       Reference: user's screenshot.
+
+## Bilingual overview (EN + FR)
+`docs/OVERVIEW.md` (English) and `docs/OVERVIEW.fr.md` (French) describe the project for humans.
+**Any change that makes them outdated must update both files in the same commit**, e.g.:
+a scene finished or started, engine change / new engine API, new or changed command, tool or
+URL param, stack or rule change in this file, folder structure change.
+- Same sections, same order, same facts in both; translate, never summarise one side.
+- Bump the `Last updated` / `Dernière mise à jour` date in both.
+- Code identifiers, commands and file names stay in English in the French file.
 
 ## Engine changelog
 - 0.1.0 — initial engine: AsciiGrid (atlas, bloom, depth buffer), runner, noise, math, math3d, code panel.
