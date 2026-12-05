@@ -22,66 +22,70 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 
 ### Phase 1 · 2D
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="showroom/fireflies.gif" alt="Fireflies" width="100%" /><br />
-      <b>Fireflies</b><br />
-      <sub>Moonlit meadow — swaying grass lit by wandering fireflies.</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="showroom/matrix-rain.gif" alt="Matrix Rain" width="100%" /><br />
-      <b>Matrix Rain</b><br />
-      <sub>Glyph streams at three depths — bright heads, living green trails.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="showroom/campfire.gif" alt="Campfire" width="100%" /><br />
-      <b>Campfire</b><br />
-      <sub>Heat-buffer flames, rising embers and a flickering pool of warm light.</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="showroom/aurora.gif" alt="Aurora" width="100%" /><br />
-      <b>Aurora</b><br />
-      <sub>Drifting curtains of light over mountains, mirrored in a still lake.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="showroom/string-lights.gif" alt="String Lights" width="50%" /><br />
-      <b>String Lights</b><br />
-      <sub>Flickering bulbs on swaying wires, warm pools of light on the lawn.</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="showroom/fireflies.gif" alt="Fireflies" width="820" />
+</p>
+<p align="center">
+  <b>Fireflies</b><br />
+  <sub>Moonlit meadow — swaying grass lit by wandering fireflies.</sub>
+</p>
+<br />
+<p align="center">
+  <img src="showroom/matrix-rain.gif" alt="Matrix Rain" width="820" />
+</p>
+<p align="center">
+  <b>Matrix Rain</b><br />
+  <sub>Glyph streams at three depths — bright heads, living green trails.</sub>
+</p>
+<br />
+<p align="center">
+  <img src="showroom/campfire.gif" alt="Campfire" width="820" />
+</p>
+<p align="center">
+  <b>Campfire</b><br />
+  <sub>Heat-buffer flames, rising embers and a flickering pool of warm light.</sub>
+</p>
+<br />
+<p align="center">
+  <img src="showroom/aurora.gif" alt="Aurora" width="820" />
+</p>
+<p align="center">
+  <b>Aurora</b><br />
+  <sub>Drifting curtains of light over mountains, mirrored in a still lake.</sub>
+</p>
+<br />
+<p align="center">
+  <img src="showroom/string-lights.gif" alt="String Lights" width="820" />
+</p>
+<p align="center">
+  <b>String Lights</b><br />
+  <sub>Flickering bulbs on swaying wires, warm pools of light on the lawn.</sub>
+</p>
+<br />
 
 ### Phase 2 · 2.5D
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="showroom/night-forest.gif" alt="Night Forest" width="100%" /><br />
-      <b>Night Forest</b><br />
-      <sub>Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="showroom/underwater.gif" alt="Underwater Light" width="100%" /><br />
-      <b>Underwater Light</b><br />
-      <sub>Slanted god rays, a rippling surface, caustics, seaweed and a passing school of fish.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <sub><i>next: treehouse</i></sub>
-    </td>
-    <td width="50%"></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="showroom/night-forest.gif" alt="Night Forest" width="820" />
+</p>
+<p align="center">
+  <b>Night Forest</b><br />
+  <sub>Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.</sub>
+</p>
+<br />
+<p align="center">
+  <img src="showroom/underwater.gif" alt="Underwater Light" width="820" />
+</p>
+<p align="center">
+  <b>Underwater Light</b><br />
+  <sub>Slanted god rays, a rippling surface, caustics, seaweed and a passing school of fish.</sub>
+</p>
+<br />
+<p align="center"><sub><i>next: treehouse</i></sub></p>
 
 ### Phase 3 · 3D
 
-<sub><i>Coming soon.</i></sub>
+<p align="center"><sub><i>Coming soon.</i></sub></p>
 
 ### Coming next
 

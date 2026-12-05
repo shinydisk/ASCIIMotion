@@ -8,25 +8,63 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body class="gallery">
-    <header>
-      <h1>ASCII Motion</h1>
-      <p>Animated ASCII art, rendered character by character on a canvas.</p>
+    <header class="g-head">
+      <div>
+        <h1>ASCII Motion</h1>
+        <p>Animated ASCII art, rendered character by character on a canvas — from 2D to full 3D.</p>
+      </div>
+      <nav id="phase-nav" aria-label="Phases"></nav>
     </header>
-    <main id="cards"></main>
+    <main id="phases"></main>
     <footer>Each scene is a single file in <code>scenes/</code>. Open one, press <kbd>c</kbd> to see its code.</footer>
 
     <script type="module">
       import { SCENES } from './scenes/index.js';
-      const PHASES = { 1: '2D', 2: '2.5D', 3: '3D' };
-      document.querySelector('#cards').innerHTML = SCENES.map(
-        (s) => `
+
+      // one section per phase of the roadmap
+      const PHASES = [
+        { n: 1, id: 'p2d', label: '2D', title: 'Foundations', about: 'Ramps, colour, noise motion, particles, trails and curves.' },
+        { n: 2, id: 'p25d', label: '2.5D', title: 'Layers & depth', about: 'Parallax layers, a depth buffer and composed, illustrated scenes.' },
+        { n: 3, id: 'p3d', label: '3D', title: 'True 3D', about: 'Projection, lighting, meshes and raymarched signed distance fields.' },
+      ];
+
+      const esc = (s = '') => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+      const card = (s) => `
         <a class="card" href="./view.html?scene=${s.id}">
           <div class="thumb">
             <img src="./showroom/${s.id}.gif" alt="" loading="lazy" onerror="this.remove()" />
-            <span>${s.title}</span>
+            <span>${esc(s.title)}</span>
           </div>
-          <div class="meta"><strong>${s.title}</strong><em>phase ${s.phase} · ${PHASES[s.phase]}</em></div>
-        </a>`,
+          <div class="meta">
+            <strong>${esc(s.title)}</strong>
+            ${s.blurb ? `<p>${esc(s.blurb)}</p>` : ''}
+          </div>
+        </a>`;
+
+      const section = (p) => {
+        const scenes = SCENES.filter((s) => s.phase === p.n);
+        const count = scenes.length ? `${scenes.length} scene${scenes.length > 1 ? 's' : ''}` : 'coming soon';
+        const body = scenes.length
+          ? `<div class="cards">${scenes.map(card).join('')}</div>`
+          : `<div class="soon"><span>${p.label}</span> scenes are on their way.</div>`;
+        return `
+          <section class="phase" id="${p.id}" data-phase="${p.n}">
+            <div class="phase-head">
+              <span class="phase-num">0${p.n}</span>
+              <div class="phase-title">
+                <h2><b>${p.label}</b> · ${p.title}</h2>
+                <p>${p.about}</p>
+              </div>
+              <span class="phase-count">${count}</span>
+            </div>
+            ${body}
+          </section>`;
+      };
+
+      document.querySelector('#phases').innerHTML = PHASES.map(section).join('');
+      document.querySelector('#phase-nav').innerHTML = PHASES.map(
+        (p) => `<a href="#${p.id}" data-phase="${p.n}"><b>${p.label}</b><span>${SCENES.filter((s) => s.phase === p.n).length}</span></a>`,
       ).join('');
     </script>
   </body>

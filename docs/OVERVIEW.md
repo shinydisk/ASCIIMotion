@@ -42,7 +42,8 @@ scene.update(t, dt)  →  scene.render(grid)  →  grid.render()
 ## Scenes (`scenes/`)
 
 One file per scene, `scenes/<id>.js`, exporting `id, title, phase, options, init, update, render`,
-registered in `scenes/index.js` in roadmap order. Rules: never `Math.random()` (use the seeded
+registered in `scenes/index.js` in roadmap order with a one-line `blurb` (shown in the gallery
+and the README showroom). Rules: never `Math.random()` (use the seeded
 `rand` / `noise`), no drawing in `update`, no canvas access, horizontal distances multiplied by
 `grid.aspect`, no allocation in hot loops, a one-line "idea" comment above each function.
 Start from `scenes/_template.js`.
@@ -51,7 +52,7 @@ Start from `scenes/_template.js`.
 
 | Command | Output |
 |---|---|
-| `npm run dev` | static server on http://localhost:5173 (gallery + viewer) |
+| `npm run dev` | static server on http://localhost:5173 (gallery grouped by phase + viewer) |
 | `npm run shot -- <id> [--t 3]` | one frame → `out/shots/<id>.png`, ms/frame, console errors |
 | `npm run gif -- <id> [--seconds 4 --fps 20 --scale 1]` | deterministic GIF → `showroom/<id>.gif` |
 | `npm run perf [-- <id>]` | CPU cost per frame at 200×120 cells (budget: **≤ 8 ms**) |

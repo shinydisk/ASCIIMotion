@@ -1,21 +1,31 @@
 // scenes/index.js
 // The scene registry. One entry per scene; the gallery and the tools read this list.
 // Add new scenes here (keep the order = roadmap order).
+// `blurb` is the one-line description shown in the gallery and the README showroom.
 
 export const SCENES = [
-  { id: 'fireflies', title: 'Fireflies', phase: 1, file: './fireflies.js' },
   // Phase 1 — 2D
-  { id: 'matrix-rain', title: 'Matrix Rain', phase: 1, file: './matrix-rain.js' },
-  { id: 'campfire', title: 'Campfire', phase: 1, file: './campfire.js' },
-  { id: 'aurora', title: 'Aurora', phase: 1, file: './aurora.js' },
-  { id: 'string-lights', title: 'String Lights', phase: 1, file: './string-lights.js' },
+  { id: 'fireflies', title: 'Fireflies', phase: 1, file: './fireflies.js',
+    blurb: 'Moonlit meadow — swaying grass lit by wandering fireflies.' },
+  { id: 'matrix-rain', title: 'Matrix Rain', phase: 1, file: './matrix-rain.js',
+    blurb: 'Glyph streams at three depths — bright heads, living green trails.' },
+  { id: 'campfire', title: 'Campfire', phase: 1, file: './campfire.js',
+    blurb: 'Heat-buffer flames, rising embers and a flickering pool of warm light.' },
+  { id: 'aurora', title: 'Aurora', phase: 1, file: './aurora.js',
+    blurb: 'Drifting curtains of light over mountains, mirrored in a still lake.' },
+  { id: 'string-lights', title: 'String Lights', phase: 1, file: './string-lights.js',
+    blurb: 'Flickering bulbs on swaying wires, warm pools of light on the lawn.' },
   // Phase 2 — 2.5D
-  { id: 'night-forest', title: 'Night Forest', phase: 2, file: './night-forest.js' },
-  { id: 'underwater', title: 'Underwater Light', phase: 2, file: './underwater.js' },
+  { id: 'night-forest', title: 'Night Forest', phase: 2, file: './night-forest.js',
+    blurb: 'Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.' },
+  { id: 'underwater', title: 'Underwater Light', phase: 2, file: './underwater.js',
+    blurb: 'Slanted god rays, a rippling surface, caustics, seaweed and a passing school of fish.' },
   // { id: 'treehouse', title: 'Treehouse', phase: 2, file: './treehouse.js' },
   // Phase 3 — 3D
   // { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js' },
+  // { id: 'mesh', title: 'Mesh', phase: 3, file: './mesh.js' },
   // { id: 'whales', title: 'Whales', phase: 3, file: './whales.js' },
+  // { id: 'sdf-room', title: 'SDF Room', phase: 3, file: './sdf-room.js' },
   // { id: 'gramophone', title: 'Gramophone', phase: 3, file: './gramophone.js' },
 ];
 

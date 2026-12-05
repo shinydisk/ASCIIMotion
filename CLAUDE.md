@@ -16,7 +16,7 @@ before any change; it is the source of truth for scope, rules and progress.
 ## Commands
 | Command | What it does |
 |---|---|
-| `npm run dev` | static server on http://localhost:5173 (gallery at `/`, scene at `/view.html?scene=<id>`) |
+| `npm run dev` | static server on http://localhost:5173 (gallery at `/`, grouped by phase; scene at `/view.html?scene=<id>`) |
 | `npm run shot -- <id> [--t 3] [--cols N --rows N]` | renders one frame to `out/shots/<id>.png`, prints ms/frame and console errors |
 | `npm run gif -- <id> [--seconds 4 --fps 20 --start 1 --scale 1]` | records `showroom/<id>.gif` (deterministic) |
 | `npm run perf [-- <id>]` | CPU cost per frame at 200×120 for one or all scenes |
@@ -33,7 +33,7 @@ engine/noise.js     rng(seed), hash2, createNoise(seed) → n1/n2/n3/fbm2
 engine/math.js      clamp/mix/smoothstep, hang() (sagging curve), line(), slopeChar()
 engine/math3d.js    phase 3: vectors, camera(), SDFs, raymarch(), sdfNormal(), softShadow()
 engine/codepanel.js editor-style panel showing the scene's own source (code=1)
-scenes/index.js     registry — every scene must be listed here, in roadmap order
+scenes/index.js     registry — every scene must be listed here, in roadmap order, with a one-line `blurb`
 scenes/_template.js starting point for any new scene
 tools/              serve, shot, gif, perf (Node + Playwright)
 showroom/           committed GIFs, one per finished scene (used by README + gallery)
@@ -96,7 +96,7 @@ After **any** visual change:
 - [ ] `npm run perf -- <id>` OK (≤ 8 ms)
 - [ ] screenshot reviewed at two different times (`--t 2` and `--t 6`)
 - [ ] `npm run gif -- <id>` → `showroom/<id>.gif` under ~8 MB (use `--scale`, shorter clip)
-- [ ] README showroom table updated (see `/showroom` command)
+- [ ] README showroom updated, one scene per line (see `/showroom` command)
 - [ ] `docs/OVERVIEW.md` + `docs/OVERVIEW.fr.md` "Current state" updated
 - [ ] roadmap checkbox below ticked, then one commit: `scene: <id> — <one line>`
 
