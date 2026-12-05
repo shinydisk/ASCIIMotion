@@ -5,8 +5,6 @@
 **Animated ASCII art, rendered character by character.**
 Coloured glyphs, real lighting, a touch of bloom — from 2D meadows to raymarched 3D.
 
-<img src="showroom/fireflies.gif" alt="Fireflies — a night meadow in animated ASCII" width="720" />
-
 ![vanilla js](https://img.shields.io/badge/vanilla-JS-f7df1e?style=flat-square&labelColor=0b0d12)
 ![no build](https://img.shields.io/badge/build-none-9be04a?style=flat-square&labelColor=0b0d12)
 ![60 fps](https://img.shields.io/badge/target-60%20fps-82aaff?style=flat-square&labelColor=0b0d12)
