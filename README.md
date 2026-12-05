@@ -66,8 +66,16 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
       <sub>Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.</sub>
     </td>
     <td width="50%" align="center">
-      <sub><i>next: underwater</i></sub>
+      <img src="showroom/underwater.gif" alt="Underwater Light" width="100%" /><br />
+      <b>Underwater Light</b><br />
+      <sub>Slanted god rays, a rippling surface, caustics, seaweed and a passing school of fish.</sub>
     </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <sub><i>next: treehouse</i></sub>
+    </td>
+    <td width="50%"></td>
   </tr>
 </table>
 
@@ -79,7 +87,7 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 
 | Phase | Scenes |
 |---|---|
-| 2 · 2.5D | `underwater` · **`treehouse`** |
+| 2 · 2.5D | **`treehouse`** |
 | 3 · 3D | `shaded-sphere` · `mesh` · **`whales`** · `sdf-room` · **`gramophone`** |
 
 ---

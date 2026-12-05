@@ -120,7 +120,7 @@ Goal: master ramps, colour, noise motion, particles, trails, curves.
 ### Phase 2 — 2.5D (layers, parallax, depth buffer, composition)
 Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
 - [x] `night-forest` — 4+ parallax layers of trees, fog between layers, slow camera pan
-- [ ] `underwater` — caustics on the sea floor, god rays, drifting particles (prepares `whales`)
+- [x] `underwater` — caustics on the sea floor, god rays, drifting particles (prepares `whales`)
 - [ ] `treehouse` ★ — big tree with dense foliage (noise blobs + leaf ramp), wooden cabin with
       a lit window, ladder, string lights, fireflies, full moon, grass. Reference: user's screenshot.
 
