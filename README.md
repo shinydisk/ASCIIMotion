@@ -131,7 +131,7 @@ This repo is set up to be grown with [Claude Code](https://claude.com/claude-cod
 ## Publish on GitHub Pages
 
 No build step, so: *Settings → Pages → Deploy from branch → `main` / root*.
-The gallery will be live at `https://shinydisk.github.io/ascii-motion/`.
+The gallery will be live at `https://shinydisk.github.io/shinydisk/ASCIIMotion/`.
 
 ## License
 
