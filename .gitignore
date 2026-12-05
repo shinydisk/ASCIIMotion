@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# scratch output from tools (screenshots, test frames) — showroom/ IS committed
+out/
+*.tmp.gif
+*.frames/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Claude Code: personal settings and notes stay local
+.claude/settings.local.json
+CLAUDE.local.md
+
+# logs
+*.log
+npm-debug.log*
+
+# env
+.env
+.env.*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp

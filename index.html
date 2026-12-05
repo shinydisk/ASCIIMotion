@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ascii-motion</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="gallery">
+    <header>
+      <h1>ascii-motion</h1>
+      <p>Animated ASCII art, rendered character by character on a canvas.</p>
+    </header>
+    <main id="cards"></main>
+    <footer>Each scene is a single file in <code>scenes/</code>. Open one, press <kbd>c</kbd> to see its code.</footer>
+
+    <script type="module">
+      import { SCENES } from './scenes/index.js';
+      const PHASES = { 1: '2D', 2: '2.5D', 3: '3D' };
+      document.querySelector('#cards').innerHTML = SCENES.map(
+        (s) => `
+        <a class="card" href="./view.html?scene=${s.id}">
+          <div class="thumb">
+            <img src="./showroom/${s.id}.gif" alt="" loading="lazy" onerror="this.remove()" />
+            <span>${s.title}</span>
+          </div>
+          <div class="meta"><strong>${s.title}</strong><em>phase ${s.phase} · ${PHASES[s.phase]}</em></div>
+        </a>`,
+      ).join('');
+    </script>
+  </body>
+</html>

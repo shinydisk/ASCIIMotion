@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ascii-motion · viewer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="viewer">
+    <main id="layout">
+      <section id="stage"><canvas id="screen"></canvas></section>
+      <section id="code" class="codepanel" hidden></section>
+    </main>
+    <div id="hud" hidden>
+      <a href="./index.html">← gallery</a>
+      <span id="hud-title"></span>
+      <span id="hud-fps"></span>
+      <span class="keys">space pause · g glow · c code · r restart · s png</span>
+    </div>
+    <pre id="error" hidden></pre>
+
+    <script type="module">
+      import { createRunner, readParams } from './engine/loop.js';
+      import { createCodePanel } from './engine/codepanel.js';
+      import { loadScene, SCENES } from './scenes/index.js';
+
+      const params = readParams();
+      const id = params.scene || SCENES[0].id;
+      const $ = (s) => document.querySelector(s);
+
+      try {
+        const { entry, scene, url } = await loadScene(id);
+        document.title = `ascii-motion · ${entry.title}`;
+
+        let panel = null;
+        if (params.code && !params.capture) {
+          $('#code').hidden = false;
+          document.body.classList.add('with-code');
+          panel = await createCodePanel($('#code'), url, `${entry.id}.js`);
+        }
+
+        const runner = createRunner($('#screen'), scene, params, params.capture ? null : $('#stage'));
+
+        // Hook used by tools/shot.mjs and tools/gif.mjs (capture mode only steps on demand).
+        window.__ascii = {
+          id,
+          runner,
+          step: (n, dt) => runner.step(n, dt),
+          size: () => ({ width: runner.grid.width, height: runner.grid.height, cols: runner.grid.cols, rows: runner.grid.rows }),
+          /** Raw RGBA of the canvas, base64 — used by the GIF encoder. */
+          frame() {
+            const c = $('#screen');
+            const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+            let s = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < data.length; i += chunk) s += String.fromCharCode.apply(null, data.subarray(i, i + chunk));
+            return btoa(s);
+          },
+          /** Average render time in ms over n frames (no rAF, pure CPU cost). */
+          perf(n = 120) {
+            const t0 = performance.now();
+            runner.step(n);
+            return (performance.now() - t0) / n;
+          },
+          ready: true,
+        };
+
+        if (!params.capture) {
+          $('#hud').hidden = false;
+          $('#hud-title').textContent = `${entry.title} · phase ${entry.phase}`;
+          runner.start();
+          let last = performance.now();
+          (function hud(now) {
+            const dt = (now - last) / 1000;
+            last = now;
+            $('#hud-fps').textContent = `${Math.round(runner.stats.fps)} fps · ${runner.stats.renderMs.toFixed(1)} ms · ${runner.grid.cols}×${runner.grid.rows}`;
+            panel?.update(dt, runner.stats.fps);
+            requestAnimationFrame(hud);
+          })(last);
+
+          addEventListener('keydown', (e) => {
+            if (e.key === ' ') runner.running ? runner.stop() : runner.start();
+            if (e.key === 'g') runner.grid.glow = runner.grid.glow > 0 ? 0 : scene.options?.glow ?? 0.6;
+            if (e.key === 'r') runner.restart();
+            if (e.key === 'c') {
+              const u = new URL(location.href);
+              u.searchParams.set('code', params.code ? '0' : '1');
+              location.href = u.href;
+            }
+            if (e.key === 's') {
+              const a = document.createElement('a');
+              a.download = `${id}.png`;
+              a.href = $('#screen').toDataURL('image/png');
+              a.click();
+            }
+          });
+        } else {
+          document.body.classList.add('capture');
+          runner.step(1);
+        }
+      } catch (err) {
+        console.error(err);
+        $('#error').hidden = false;
+        $('#error').textContent = String(err.stack || err);
+        window.__ascii = { ready: true, error: String(err) };
+      }
+    </script>
+  </body>
+</html>

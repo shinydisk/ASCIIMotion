@@ -1,0 +1,141 @@
+# ascii-motion — instructions for Claude Code
+
+Animated ASCII art scenes rendered character by character on a `<canvas>`, in the
+spirit of "a treehouse at night", "whales in deep blue", "a gramophone under a lamp".
+We grow the project **from 2D to full 3D, one phase at a time**. Read this whole file
+before any change; it is the source of truth for scope, rules and progress.
+
+## Stack (do not change)
+- Vanilla JavaScript, ES modules, **no framework, no bundler, no runtime dependency**.
+- Runs by opening `view.html?scene=<id>` through `npm run dev` (static server).
+- Dev-only deps: `playwright` (screenshots / perf), `gifenc` (GIF export). Nothing else
+  without asking the user first.
+- All code, file names, comments and commit messages in **English**.
+
+## Commands
+| Command | What it does |
+|---|---|
+| `npm run dev` | static server on http://localhost:5173 (gallery at `/`, scene at `/view.html?scene=<id>`) |
+| `npm run shot -- <id> [--t 3] [--cols N --rows N]` | renders one frame to `out/shots/<id>.png`, prints ms/frame and console errors |
+| `npm run gif -- <id> [--seconds 4 --fps 20 --start 1 --scale 1]` | records `showroom/<id>.gif` (deterministic) |
+| `npm run perf [-- <id>]` | CPU cost per frame at 200×120 for one or all scenes |
+
+Viewer keys: `space` pause · `g` glow on/off · `c` code panel · `r` restart · `s` save PNG.
+URL params: `scene, cols, rows, font, glow, seed, t, code=1, capture=1`.
+
+## Architecture
+```
+engine/grid.js      AsciiGrid: typed arrays (chars, r, g, b, depth) → pixels via glyph atlas, + bloom
+engine/loop.js      createRunner(): sizing, time, update/render, capture stepping, stats
+engine/shading.js   RAMPS, compileRamp, rampGlyph, shade, palettes, hex()
+engine/noise.js     rng(seed), hash2, createNoise(seed) → n1/n2/n3/fbm2
+engine/math.js      clamp/mix/smoothstep, hang() (sagging curve), line(), slopeChar()
+engine/math3d.js    phase 3: vectors, camera(), SDFs, raymarch(), sdfNormal(), softShadow()
+engine/codepanel.js editor-style panel showing the scene's own source (code=1)
+scenes/index.js     registry — every scene must be listed here, in roadmap order
+scenes/_template.js starting point for any new scene
+tools/              serve, shot, gif, perf (Node + Playwright)
+showroom/           committed GIFs, one per finished scene (used by README + gallery)
+out/                scratch output (screenshots), git-ignored
+docs/TECHNIQUES.md  how each technique works, by phase — read the relevant section first
+```
+
+## Scene contract
+Every scene is **one file** `scenes/<id>.js` exporting:
+```js
+export default {
+  id, title, phase,                       // phase: 1 | 2 | 3
+  options: { bg, glow, fontSize, captureCols, captureRows, persist, seed },
+  init({ grid, rand, noise, t, params }) {}, // build state; called again on resize
+  update(t, dt) {},                        // simulation only, no drawing
+  render(grid, t) {},                      // drawing only, grid already cleared (unless persist)
+};
+```
+- Write cells with `grid.put / putZ / add / text`. Never touch the canvas from a scene.
+- Use `rand` and `noise` from `init` (seeded) — **never `Math.random()`**, GIFs must be reproducible.
+- Multiply horizontal distances by `grid.aspect` so circles are round (cells are ~0.6 wide/high).
+- Precompute everything that does not move (skylines, star positions, meshes) in `init`.
+- Each function gets a one-line comment that explains the *idea* in plain words, e.g.
+  `// a firefly wanders on slow noise and never quite stops` — the code panel shows them.
+
+## Engine rules
+- Change `engine/` only when a scene genuinely needs a new capability that 2+ scenes will use.
+  Log each engine change in the **Engine changelog** below.
+- Keep the grid API backward compatible: never break an existing scene.
+- Hot loops: no allocation per cell or per frame (no `[]`, `{}`, closures, string building).
+  Reuse module-level arrays / `Float32Array`s. Cache glyph indices (`grid.glyph()` in `init`).
+
+## Performance budget
+- **≤ 8 ms/frame at 200×120 cells** (`npm run perf`). 8–14 ms = TIGHT, fix before moving on.
+- Prefer analytical shapes, lookup tables and per-column precomputation over per-cell noise
+  when possible. Raymarching (phase 3): cap steps (≤ 96), early-out on sky, consider
+  rendering at half resolution then upscaling cell colours if over budget.
+
+## Art direction
+- Dark backgrounds, **coloured light sources** (moon, lamp, window, bioluminescence).
+  Never plain white-on-black ASCII: every scene has a palette and at least one light.
+- Brightness drives the character (ramp), light colour drives the RGB. Use `RAMPS.fine` for
+  smooth 3D shading, `short` for punchy contrast, `soft` for haze/halos, `leaf` for foliage.
+- Glow (bloom) between 0.4 and 0.9. Bright cores should be small; let the bloom spread them.
+- Motion: slow, organic, continuous (noise, sines with different periods). Nothing jitters
+  unless intended. A scene should loop pleasantly for 4–6 s in a GIF.
+- Depth cues: farther = darker, bluer, smaller characters/less contrast.
+
+## Mandatory visual check loop
+After **any** visual change:
+1. `npm run shot -- <id>` (add `--t` to look at a later moment).
+2. Read `out/shots/<id>.png` and compare with the intent stated by the user / roadmap.
+3. Fix what is off (composition, contrast, readability, colours), repeat.
+4. Console errors or perf "TOO SLOW" = not done. Stop after ~5 iterations and ask the user
+   with a short description of what still bothers you.
+
+## Definition of done (per scene)
+- [ ] registered in `scenes/index.js`, follows the contract, no console errors
+- [ ] `npm run perf -- <id>` OK (≤ 8 ms)
+- [ ] screenshot reviewed at two different times (`--t 2` and `--t 6`)
+- [ ] `npm run gif -- <id>` → `showroom/<id>.gif` under ~8 MB (use `--scale`, shorter clip)
+- [ ] README showroom table updated (see `/showroom` command)
+- [ ] roadmap checkbox below ticked, then one commit: `scene: <id> — <one line>`
+
+## Roadmap — work strictly in order
+**Gate rule: do not start a phase until every scene of the previous phase is `[x]`.**
+If the user asks for a later scene early, say which earlier scenes it depends on and offer
+to do them first (the user may still override).
+Status: `[ ]` todo · `[~]` in progress · `[x]` done.
+
+### Phase 0 — Engine ✅
+- [x] grid + glyph atlas + bloom, runner, seeded noise, tools (shot / gif / perf), gallery, code panel
+
+### Phase 1 — 2D foundations (no depth, no projection)
+Goal: master ramps, colour, noise motion, particles, trails, curves.
+- [x] `fireflies` — stars, moon + halo, hills, swaying grass, fireflies lighting the grass
+- [ ] `matrix-rain` — glyph streams, head brighter than tail, trails with `persist` + `grid.fade`
+- [ ] `campfire` — classic heat-buffer fire, embers rising on noise, warm light on the ground
+- [ ] `aurora` — layered noise curtains, vertical streaks, slow colour shifts, reflection in a lake
+- [ ] `string-lights` — `hang()` catenary between posts, bulbs flicker, light pools under them
+
+### Phase 2 — 2.5D (layers, parallax, depth buffer, composition)
+Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
+- [ ] `night-forest` — 4+ parallax layers of trees, fog between layers, slow camera pan
+- [ ] `underwater` — caustics on the sea floor, god rays, drifting particles (prepares `whales`)
+- [ ] `treehouse` ★ — big tree with dense foliage (noise blobs + leaf ramp), wooden cabin with
+      a lit window, ladder, string lights, fireflies, full moon, grass. Reference: user's screenshot.
+
+### Phase 3 — true 3D
+Goal: projection, z-buffer, lighting, then raymarched SDF scenes.
+- [ ] `shaded-sphere` — camera(), lambert + specular, ramp from normals, rotating light
+- [ ] `mesh` — triangle rasteriser in cell space with `putZ`, flat → smooth shading (engine addition)
+- [ ] `whales` ★ — procedural whale meshes swimming (body wave), blue bioluminescent palette,
+      particle trails, depth fog. Reference: user's screenshot.
+- [ ] `sdf-room` — raymarched SDF scene, soft shadows, ambient occlusion, warm lamp
+- [ ] `gramophone` ★ — SDF gramophone on a table, spinning vinyl with anisotropic sheen,
+      lamp light, the grooves drawn with the characters of its own source code (`codeGroove`).
+      Reference: user's screenshot.
+
+## Engine changelog
+- 0.1.0 — initial engine: AsciiGrid (atlas, bloom, depth buffer), runner, noise, math, math3d, code panel.
+
+## Working style
+- One scene per session/branch. Plan in 3–6 bullet points before coding a new scene.
+- Small commits; never commit `out/` or `node_modules/`.
+- If something here is wrong or outdated, propose an edit to this file rather than ignoring it.

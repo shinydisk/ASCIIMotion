@@ -1,0 +1,22 @@
+{
+  "name": "ascii-motion",
+  "version": "0.1.0",
+  "description": "Animated ASCII art scenes rendered character by character on a canvas — 2D to full 3D.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "shot": "node tools/shot.mjs",
+    "gif": "node tools/gif.mjs",
+    "perf": "node tools/perf.mjs",
+    "setup": "npm install && npx playwright install chromium"
+  },
+  "devDependencies": {
+    "gifenc": "^1.0.3",
+    "playwright": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
