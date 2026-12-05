@@ -37,9 +37,13 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   </tr>
   <tr>
     <td width="50%" align="center">
-      <sub><i>next: campfire</i></sub>
+      <img src="showroom/campfire.gif" alt="Campfire" width="100%" /><br />
+      <b>Campfire</b><br />
+      <sub>Heat-buffer flames, rising embers and a flickering pool of warm light.</sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <sub><i>next: aurora</i></sub>
+    </td>
   </tr>
 </table>
 
@@ -55,7 +59,7 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 
 | Phase | Scenes |
 |---|---|
-| 1 · 2D | `campfire` · `aurora` · `string-lights` |
+| 1 · 2D | `aurora` · `string-lights` |
 | 2 · 2.5D | `night-forest` · `underwater` · **`treehouse`** |
 | 3 · 3D | `shaded-sphere` · `mesh` · **`whales`** · `sdf-room` · **`gramophone`** |
 
