@@ -61,7 +61,18 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 
 ### Phase 2 · 2.5D
 
-<sub><i>Coming soon.</i></sub>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="showroom/night-forest.gif" alt="Night Forest" width="100%" /><br />
+      <b>Night Forest</b><br />
+      <sub>Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.</sub>
+    </td>
+    <td width="50%" align="center">
+      <sub><i>next: underwater</i></sub>
+    </td>
+  </tr>
+</table>
 
 ### Phase 3 · 3D
 
@@ -71,7 +82,7 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 
 | Phase | Scenes |
 |---|---|
-| 2 · 2.5D | `night-forest` · `underwater` · **`treehouse`** |
+| 2 · 2.5D | `underwater` · **`treehouse`** |
 | 3 · 3D | `shaded-sphere` · `mesh` · **`whales`** · `sdf-room` · **`gramophone`** |
 
 ---

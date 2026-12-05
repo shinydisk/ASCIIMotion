@@ -10,7 +10,7 @@ export const SCENES = [
   { id: 'aurora', title: 'Aurora', phase: 1, file: './aurora.js' },
   { id: 'string-lights', title: 'String Lights', phase: 1, file: './string-lights.js' },
   // Phase 2 — 2.5D
-  // { id: 'night-forest', title: 'Night Forest', phase: 2, file: './night-forest.js' },
+  { id: 'night-forest', title: 'Night Forest', phase: 2, file: './night-forest.js' },
   // { id: 'underwater', title: 'Underwater Light', phase: 2, file: './underwater.js' },
   // { id: 'treehouse', title: 'Treehouse', phase: 2, file: './treehouse.js' },
   // Phase 3 — 3D
