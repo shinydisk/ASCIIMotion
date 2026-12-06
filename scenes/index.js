@@ -31,7 +31,8 @@ export const SCENES = [
     blurb: 'Procedural humpbacks in deep blue: a mother and her calf, long pale fins, glowing grooves and trails.' },
   { id: 'sdf-room', title: 'SDF Room', phase: 3, file: './sdf-room.js',
     blurb: 'A raymarched room: a swinging bulb, soft shadows, ambient occlusion and moonlight through the window.' },
-  // { id: 'gramophone', title: 'Gramophone', phase: 3, file: './gramophone.js' },
+  { id: 'turntable', title: 'Turntable', phase: 3, file: './turntable.js',
+    blurb: 'A raymarched turntable whose record is engraved with its own source code, a disco ball spinning far away.' },
 ];
 
 export function findScene(id) {

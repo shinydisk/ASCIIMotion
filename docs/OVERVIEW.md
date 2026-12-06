@@ -7,7 +7,7 @@
 **ASCII Motion** renders **animated ASCII art scenes** character by character on a `<canvas>`:
 each glyph has its own colour, scenes have coloured light sources, and a bloom pass makes
 bright cells glow. The project grows **from 2D to full 3D, one phase at a time**, up to
-ambitious scenes such as `treehouse`, `whales` and `gramophone`.
+ambitious scenes such as `treehouse`, `whales` and `turntable`.
 
 ## Stack
 
@@ -77,6 +77,6 @@ _Last updated: 2026-12-06_
 | 0 · Engine | ✅ grid, atlas, bloom, runner, noise, tools, gallery, code panel | — |
 | 1 · 2D | ✅ `fireflies`, `matrix-rain`, `campfire`, `aurora`, `string-lights` | — |
 | 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★ | — |
-| 3 · 3D | `shaded-sphere`, `mesh`, `whales` ★, `sdf-room` | `gramophone` ★ |
+| 3 · 3D | ✅ `shaded-sphere`, `mesh`, `whales` ★, `sdf-room`, `turntable` ★ | — |
 
 Engine version: **0.2.0** (see the changelog in `CLAUDE.md`).

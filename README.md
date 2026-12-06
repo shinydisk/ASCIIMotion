@@ -126,13 +126,16 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 </p>
 <br />
 
-<p align="center"><sub><i>next: gramophone</i></sub></p>
+<p align="center">
+  <img src="showroom/turntable.gif" alt="Turntable" width="820" />
+</p>
+<p align="center">
+  <b>Turntable</b><br />
+  <sub>A raymarched turntable whose record is engraved with its own source code, a disco ball spinning far away.</sub>
+</p>
+<br />
 
-### Coming next
-
-| Phase | Scenes |
-|---|---|
-| 3 · 3D | **`gramophone`** |
+<p align="center"><sub><i>All three phases are complete — from flat 2D ramps to raymarched 3D.</i></sub></p>
 
 ---
 

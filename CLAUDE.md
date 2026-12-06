@@ -1,7 +1,7 @@
 # ascii-motion — instructions for Claude Code
 
 Animated ASCII art scenes rendered character by character on a `<canvas>`, in the
-spirit of "a treehouse at night", "whales in deep blue", "a gramophone under a lamp".
+spirit of "a treehouse at night", "whales in deep blue", "a turntable under a disco ball".
 We grow the project **from 2D to full 3D, one phase at a time**. Read this whole file
 before any change; it is the source of truth for scope, rules and progress.
 
@@ -134,9 +134,9 @@ Goal: projection, z-buffer, lighting, then raymarched SDF scenes.
 - [x] `whales` ★ — procedural whale meshes swimming (body wave), blue bioluminescent palette,
       particle trails, depth fog. Reference: user's screenshot.
 - [x] `sdf-room` — raymarched SDF scene, soft shadows, ambient occlusion, warm lamp
-- [ ] `gramophone` ★ — SDF gramophone on a table, spinning vinyl with anisotropic sheen,
-      lamp light, the grooves drawn with the characters of its own source code (`codeGroove`).
-      Reference: user's screenshot.
+- [x] `turntable` ★ — SDF vinyl turntable (replaces the planned gramophone, user's choice), spinning
+      record with anisotropic sheen, grooves drawn with the characters of its own source code
+      (`codeGroove`), a shiny mirror disco ball turning in the distance, its light spots sweeping the room.
 
 ## Bilingual overview (EN + FR)
 `docs/OVERVIEW.md` (English) and `docs/OVERVIEW.fr.md` (French) describe the project for humans.

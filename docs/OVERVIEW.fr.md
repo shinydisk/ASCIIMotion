@@ -8,7 +8,7 @@
 `<canvas>` : chaque glyphe a sa propre couleur, les scènes ont des sources de lumière colorées,
 et une passe de *bloom* fait rayonner les cellules lumineuses. Le projet grandit **de la 2D vers
 la vraie 3D, une phase à la fois**, jusqu'à des scènes ambitieuses comme `treehouse`, `whales`
-et `gramophone`.
+et `turntable`.
 
 ## Stack
 
@@ -79,6 +79,6 @@ _Dernière mise à jour : 2026-12-06_
 | 0 · Moteur | ✅ grille, atlas, bloom, runner, bruit, outils, galerie, panneau de code | — |
 | 1 · 2D | ✅ `fireflies`, `matrix-rain`, `campfire`, `aurora`, `string-lights` | — |
 | 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★ | — |
-| 3 · 3D | `shaded-sphere`, `mesh`, `whales` ★, `sdf-room` | `gramophone` ★ |
+| 3 · 3D | ✅ `shaded-sphere`, `mesh`, `whales` ★, `sdf-room`, `turntable` ★ | — |
 
 Version du moteur : **0.2.0** (voir le changelog dans `CLAUDE.md`).
