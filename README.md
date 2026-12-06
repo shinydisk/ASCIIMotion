@@ -135,6 +135,15 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 </p>
 <br />
 
+<p align="center">
+  <img src="showroom/disco-ball.gif" alt="Disco Ball" width="820" />
+</p>
+<p align="center">
+  <b>Disco Ball</b><br />
+  <sub>A mirror ball alone in the dark, every tile a tiny mirror flashing pink and white.</sub>
+</p>
+<br />
+
 <p align="center"><sub><i>All three phases are complete — from flat 2D ramps to raymarched 3D.</i></sub></p>
 
 ---

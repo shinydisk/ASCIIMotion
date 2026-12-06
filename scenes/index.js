@@ -33,6 +33,8 @@ export const SCENES = [
     blurb: 'A raymarched room: a swinging bulb, soft shadows, ambient occlusion and moonlight through the window.' },
   { id: 'turntable', title: 'Turntable', phase: 3, file: './turntable.js',
     blurb: 'A raymarched turntable whose record is engraved with its own source code, a disco ball spinning far away.' },
+  { id: 'disco-ball', title: 'Disco Ball', phase: 3, file: './disco-ball.js',
+    blurb: 'A mirror ball alone in the dark, every tile a tiny mirror flashing pink and white.' },
 ];
 
 export function findScene(id) {

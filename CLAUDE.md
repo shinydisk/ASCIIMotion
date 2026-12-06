@@ -140,6 +140,8 @@ Goal: projection, z-buffer, lighting, then raymarched SDF scenes.
 - [x] `turntable` ★ — SDF vinyl turntable (replaces the planned gramophone, user's choice), spinning
       record with anisotropic sheen, grooves drawn with the characters of its own source code
       (`codeGroove`), a shiny mirror disco ball turning in the distance, its light spots sweeping the room.
+- [x] `disco-ball` — bonus (user request): a mirror ball alone on black, tiled mirror facets reflecting
+      pink and white lights, star glints, spots drifting across the room.
 
 ## Bilingual overview (EN + FR)
 `docs/OVERVIEW.md` (English) and `docs/OVERVIEW.fr.md` (French) describe the project for humans.
