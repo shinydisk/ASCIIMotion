@@ -23,7 +23,8 @@ export const SCENES = [
   { id: 'treehouse', title: 'Treehouse', phase: 2, file: './treehouse.js',
     blurb: 'A cherry tree in bloom with a lit cabin, a ladder, string lights and falling petals.' },
   // Phase 3 — 3D
-  // { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js' },
+  { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js',
+    blurb: 'A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.' },
   // { id: 'mesh', title: 'Mesh', phase: 3, file: './mesh.js' },
   // { id: 'whales', title: 'Whales', phase: 3, file: './whales.js' },
   // { id: 'sdf-room', title: 'SDF Room', phase: 3, file: './sdf-room.js' },

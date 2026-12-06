@@ -69,13 +69,13 @@ Viewer keys: `space` pause · `g` glow · `c` code panel · `r` restart · `s` s
 
 ## Current state
 
-_Last updated: 2026-12-05_
+_Last updated: 2026-12-06_
 
 | Phase | Done | Next |
 |---|---|---|
 | 0 · Engine | ✅ grid, atlas, bloom, runner, noise, tools, gallery, code panel | — |
 | 1 · 2D | ✅ `fireflies`, `matrix-rain`, `campfire`, `aurora`, `string-lights` | — |
 | 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★ | — |
-| 3 · 3D | — | `shaded-sphere` → `mesh` → `whales` ★ → `sdf-room` → `gramophone` ★ |
+| 3 · 3D | `shaded-sphere` | `mesh` → `whales` ★ → `sdf-room` → `gramophone` ★ |
 
 Engine version: **0.1.0** (see the changelog in `CLAUDE.md`).

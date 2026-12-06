@@ -90,13 +90,22 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 
 ### Phase 3 · 3D
 
-<p align="center"><sub><i>next: shaded-sphere</i></sub></p>
+<p align="center">
+  <img src="showroom/shaded-sphere.gif" alt="Shaded Sphere" width="820" />
+</p>
+<p align="center">
+  <b>Shaded Sphere</b><br />
+  <sub>A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.</sub>
+</p>
+<br />
+
+<p align="center"><sub><i>next: mesh</i></sub></p>
 
 ### Coming next
 
 | Phase | Scenes |
 |---|---|
-| 3 · 3D | `shaded-sphere` · `mesh` · **`whales`** · `sdf-room` · **`gramophone`** |
+| 3 · 3D | `mesh` · **`whales`** · `sdf-room` · **`gramophone`** |
 
 ---
 

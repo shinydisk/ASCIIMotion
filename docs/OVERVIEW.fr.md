@@ -71,13 +71,13 @@ Touches du viewer : `espace` pause · `g` glow · `c` panneau de code · `r` red
 
 ## État actuel
 
-_Dernière mise à jour : 2026-12-05_
+_Dernière mise à jour : 2026-12-06_
 
 | Phase | Fait | À venir |
 |---|---|---|
 | 0 · Moteur | ✅ grille, atlas, bloom, runner, bruit, outils, galerie, panneau de code | — |
 | 1 · 2D | ✅ `fireflies`, `matrix-rain`, `campfire`, `aurora`, `string-lights` | — |
 | 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★ | — |
-| 3 · 3D | — | `shaded-sphere` → `mesh` → `whales` ★ → `sdf-room` → `gramophone` ★ |
+| 3 · 3D | `shaded-sphere` | `mesh` → `whales` ★ → `sdf-room` → `gramophone` ★ |
 
 Version du moteur : **0.1.0** (voir le changelog dans `CLAUDE.md`).

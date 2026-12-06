@@ -128,7 +128,7 @@ Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
 
 ### Phase 3 — true 3D
 Goal: projection, z-buffer, lighting, then raymarched SDF scenes.
-- [ ] `shaded-sphere` — camera(), lambert + specular, ramp from normals, rotating light
+- [x] `shaded-sphere` — camera(), lambert + specular, ramp from normals, rotating light
 - [ ] `mesh` — triangle rasteriser in cell space with `putZ`, flat → smooth shading (engine addition)
 - [ ] `whales` ★ — procedural whale meshes swimming (body wave), blue bioluminescent palette,
       particle trails, depth fog. Reference: user's screenshot.
