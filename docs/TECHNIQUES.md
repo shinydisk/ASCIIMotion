@@ -107,7 +107,7 @@ const p = cam.project([x, y, z]);   // { x, y, z } in cells, or null when behind
 `lambert = max(0, dot(n, l))`, `spec = pow(max(0, dot(reflect(-l, n), v)), shininess)`.
 `lum = ambient + diffuse * lambert * shadow + spec` → ramp; colour = light colour × albedo.
 
-### Mesh rasterisation in cell space (planned engine addition)
+### Mesh rasterisation in cell space (`engine/raster.js`)
 Project the 3 vertices, compute the bounding box in cells, test each cell centre with edge
 functions, interpolate `z` (and normal for smooth shading) with barycentrics, write with `putZ`.
 Back-face cull with the sign of the 2D cross product.

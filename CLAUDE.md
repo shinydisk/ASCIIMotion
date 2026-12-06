@@ -31,7 +31,8 @@ engine/loop.js      createRunner(): sizing, time, update/render, capture steppin
 engine/shading.js   RAMPS, compileRamp, rampGlyph, shade, palettes, hex()
 engine/noise.js     rng(seed), hash2, createNoise(seed) → n1/n2/n3/fbm2
 engine/math.js      clamp/mix/smoothstep, hang() (sagging curve), line(), slopeChar()
-engine/math3d.js    phase 3: vectors, camera(), SDFs, raymarch(), sdfNormal(), softShadow()
+engine/math3d.js    phase 3: vectors, camera() (project / projectTo / ray), SDFs, raymarch(), sdfNormal(), softShadow()
+engine/raster.js    phase 3: rasterTriangle() (cell-space triangles, barycentrics, culling), meshNormals()
 engine/codepanel.js editor-style panel showing the scene's own source (code=1)
 scenes/index.js     registry — every scene must be listed here, in roadmap order, with a one-line `blurb`
 scenes/_template.js starting point for any new scene
@@ -129,7 +130,7 @@ Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
 ### Phase 3 — true 3D
 Goal: projection, z-buffer, lighting, then raymarched SDF scenes.
 - [x] `shaded-sphere` — camera(), lambert + specular, ramp from normals, rotating light
-- [ ] `mesh` — triangle rasteriser in cell space with `putZ`, flat → smooth shading (engine addition)
+- [x] `mesh` — triangle rasteriser in cell space with `putZ`, flat → smooth shading (engine addition)
 - [ ] `whales` ★ — procedural whale meshes swimming (body wave), blue bioluminescent palette,
       particle trails, depth fog. Reference: user's screenshot.
 - [ ] `sdf-room` — raymarched SDF scene, soft shadows, ambient occlusion, warm lamp
@@ -148,6 +149,8 @@ URL param, stack or rule change in this file, folder structure change.
 
 ## Engine changelog
 - 0.1.0 — initial engine: AsciiGrid (atlas, bloom, depth buffer), runner, noise, math, math3d, code panel.
+- 0.2.0 — `engine/raster.js`: `rasterTriangle()` + `meshNormals()`; `camera().projectTo()` (allocation-free
+  projection). Used by `mesh`, next by `whales`.
 
 ## Working style
 - One scene per session/branch. Plan in 3–6 bullet points before coding a new scene.

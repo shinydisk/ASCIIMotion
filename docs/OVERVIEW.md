@@ -36,7 +36,8 @@ scene.update(t, dt)  →  scene.render(grid)  →  grid.render()
 | `shading.js` | ramps (`RAMPS`, `compileRamp`, `rampGlyph`), `shade`, palettes, `hex()` |
 | `noise.js` | seeded `rng`, `hash2`, `createNoise` → `n1/n2/n3/fbm2` |
 | `math.js` | `clamp/mix/smoothstep`, `hang()` (sagging curve), `line()`, `slopeChar()` |
-| `math3d.js` | vectors, `camera()`, SDFs, `raymarch()`, `sdfNormal()`, `softShadow()` (phase 3) |
+| `math3d.js` | vectors, `camera()` (`project`, allocation-free `projectTo`, `ray`), SDFs, `raymarch()`, `sdfNormal()`, `softShadow()` (phase 3) |
+| `raster.js` | `rasterTriangle()`: triangles drawn in cell space with barycentric weights and back-face culling; `meshNormals()` (phase 3) |
 | `codepanel.js` | editor-style panel showing the scene's own source (`code=1`) |
 
 ## Scenes (`scenes/`)
@@ -76,6 +77,6 @@ _Last updated: 2026-12-06_
 | 0 · Engine | ✅ grid, atlas, bloom, runner, noise, tools, gallery, code panel | — |
 | 1 · 2D | ✅ `fireflies`, `matrix-rain`, `campfire`, `aurora`, `string-lights` | — |
 | 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★ | — |
-| 3 · 3D | `shaded-sphere` | `mesh` → `whales` ★ → `sdf-room` → `gramophone` ★ |
+| 3 · 3D | `shaded-sphere`, `mesh` | `whales` ★ → `sdf-room` → `gramophone` ★ |
 
-Engine version: **0.1.0** (see the changelog in `CLAUDE.md`).
+Engine version: **0.2.0** (see the changelog in `CLAUDE.md`).

@@ -25,7 +25,8 @@ export const SCENES = [
   // Phase 3 — 3D
   { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js',
     blurb: 'A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.' },
-  // { id: 'mesh', title: 'Mesh', phase: 3, file: './mesh.js' },
+  { id: 'mesh', title: 'Mesh', phase: 3, file: './mesh.js',
+    blurb: 'A torus knot rasterised triangle by triangle, breathing between flat and smooth shading.' },
   // { id: 'whales', title: 'Whales', phase: 3, file: './whales.js' },
   // { id: 'sdf-room', title: 'SDF Room', phase: 3, file: './sdf-room.js' },
   // { id: 'gramophone', title: 'Gramophone', phase: 3, file: './gramophone.js' },

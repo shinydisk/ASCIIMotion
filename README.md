@@ -99,13 +99,22 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 </p>
 <br />
 
-<p align="center"><sub><i>next: mesh</i></sub></p>
+<p align="center">
+  <img src="showroom/mesh.gif" alt="Mesh" width="820" />
+</p>
+<p align="center">
+  <b>Mesh</b><br />
+  <sub>A torus knot rasterised triangle by triangle, breathing between flat and smooth shading.</sub>
+</p>
+<br />
+
+<p align="center"><sub><i>next: whales</i></sub></p>
 
 ### Coming next
 
 | Phase | Scenes |
 |---|---|
-| 3 · 3D | `mesh` · **`whales`** · `sdf-room` · **`gramophone`** |
+| 3 · 3D | **`whales`** · `sdf-room` · **`gramophone`** |
 
 ---
 
@@ -165,7 +174,7 @@ ascii-motion/
 ├── .claude/commands/    /new-scene · /showroom · /check
 ├── index.html           gallery
 ├── view.html            scene viewer (+ code panel)
-├── engine/              grid, loop, shading, noise, math, math3d, codepanel
+├── engine/              grid, loop, shading, noise, math, math3d, raster, codepanel
 ├── scenes/              one file per scene + registry + template
 ├── tools/               serve, shot, gif, perf
 ├── docs/TECHNIQUES.md   how each effect is built

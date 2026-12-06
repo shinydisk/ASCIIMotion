@@ -36,6 +36,7 @@ export function rotateX(p, a) {
 /**
  * A pinhole camera looking at `target`.
  * project(p) -> { x, y, z } in cell coordinates (z = view depth), or null if behind.
+ * projectTo(out, o, x, y, z) -> same, written into out[o..o+2] (no allocation), false if behind.
  * ray(cx, cy, out) -> direction of the ray through cell (cx, cy), written into out.
  */
 export function camera({ eye, target, fov = 50, cols, rows, aspect }) {
@@ -60,6 +61,18 @@ export function camera({ eye, target, fov = 50, cols, rows, aspect }) {
         y: rows / 2 - ((y * f) / z) * half,
         z,
       };
+    },
+    // allocation-free project(): writes x, y, z into out[o..o+2]; false when behind the eye
+    projectTo(out, o, px, py, pz) {
+      const dx = px - eye[0], dy = py - eye[1], dz = pz - eye[2];
+      const z = dx * fwd[0] + dy * fwd[1] + dz * fwd[2];
+      if (z <= 0.0001) return false;
+      const x = dx * right[0] + dy * right[1] + dz * right[2];
+      const y = dx * up[0] + dy * up[1] + dz * up[2];
+      out[o] = cols / 2 + ((x * f) / z) * half / aspect;
+      out[o + 1] = rows / 2 - ((y * f) / z) * half;
+      out[o + 2] = z;
+      return true;
     },
     ray(cx, cy, out) {
       const u = ((cx - cols / 2) / half) * aspect;
