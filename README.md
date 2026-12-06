@@ -108,13 +108,22 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 </p>
 <br />
 
-<p align="center"><sub><i>next: whales</i></sub></p>
+<p align="center">
+  <img src="showroom/whales.gif" alt="Whales" width="820" />
+</p>
+<p align="center">
+  <b>Whales</b><br />
+  <sub>Procedural humpbacks in deep blue: a mother and her calf, long pale fins, glowing grooves and trails.</sub>
+</p>
+<br />
+
+<p align="center"><sub><i>next: sdf-room</i></sub></p>
 
 ### Coming next
 
 | Phase | Scenes |
 |---|---|
-| 3 · 3D | **`whales`** · `sdf-room` · **`gramophone`** |
+| 3 · 3D | `sdf-room` · **`gramophone`** |
 
 ---
 

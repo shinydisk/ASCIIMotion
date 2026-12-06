@@ -131,7 +131,7 @@ Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
 Goal: projection, z-buffer, lighting, then raymarched SDF scenes.
 - [x] `shaded-sphere` — camera(), lambert + specular, ramp from normals, rotating light
 - [x] `mesh` — triangle rasteriser in cell space with `putZ`, flat → smooth shading (engine addition)
-- [ ] `whales` ★ — procedural whale meshes swimming (body wave), blue bioluminescent palette,
+- [x] `whales` ★ — procedural whale meshes swimming (body wave), blue bioluminescent palette,
       particle trails, depth fog. Reference: user's screenshot.
 - [ ] `sdf-room` — raymarched SDF scene, soft shadows, ambient occlusion, warm lamp
 - [ ] `gramophone` ★ — SDF gramophone on a table, spinning vinyl with anisotropic sheen,
