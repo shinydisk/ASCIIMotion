@@ -117,13 +117,22 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 </p>
 <br />
 
-<p align="center"><sub><i>next: sdf-room</i></sub></p>
+<p align="center">
+  <img src="showroom/sdf-room.gif" alt="SDF Room" width="820" />
+</p>
+<p align="center">
+  <b>SDF Room</b><br />
+  <sub>A raymarched room: a swinging bulb, soft shadows, ambient occlusion and moonlight through the window.</sub>
+</p>
+<br />
+
+<p align="center"><sub><i>next: gramophone</i></sub></p>
 
 ### Coming next
 
 | Phase | Scenes |
 |---|---|
-| 3 · 3D | `sdf-room` · **`gramophone`** |
+| 3 · 3D | **`gramophone`** |
 
 ---
 

@@ -29,7 +29,8 @@ export const SCENES = [
     blurb: 'A torus knot rasterised triangle by triangle, breathing between flat and smooth shading.' },
   { id: 'whales', title: 'Whales', phase: 3, file: './whales.js',
     blurb: 'Procedural humpbacks in deep blue: a mother and her calf, long pale fins, glowing grooves and trails.' },
-  // { id: 'sdf-room', title: 'SDF Room', phase: 3, file: './sdf-room.js' },
+  { id: 'sdf-room', title: 'SDF Room', phase: 3, file: './sdf-room.js',
+    blurb: 'A raymarched room: a swinging bulb, soft shadows, ambient occlusion and moonlight through the window.' },
   // { id: 'gramophone', title: 'Gramophone', phase: 3, file: './gramophone.js' },
 ];
 

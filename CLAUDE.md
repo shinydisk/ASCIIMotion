@@ -133,7 +133,7 @@ Goal: projection, z-buffer, lighting, then raymarched SDF scenes.
 - [x] `mesh` — triangle rasteriser in cell space with `putZ`, flat → smooth shading (engine addition)
 - [x] `whales` ★ — procedural whale meshes swimming (body wave), blue bioluminescent palette,
       particle trails, depth fog. Reference: user's screenshot.
-- [ ] `sdf-room` — raymarched SDF scene, soft shadows, ambient occlusion, warm lamp
+- [x] `sdf-room` — raymarched SDF scene, soft shadows, ambient occlusion, warm lamp
 - [ ] `gramophone` ★ — SDF gramophone on a table, spinning vinyl with anisotropic sheen,
       lamp light, the grooves drawn with the characters of its own source code (`codeGroove`).
       Reference: user's screenshot.
