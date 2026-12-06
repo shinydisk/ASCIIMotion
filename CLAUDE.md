@@ -20,6 +20,7 @@ before any change; it is the source of truth for scope, rules and progress.
 | `npm run shot -- <id> [--t 3] [--cols N --rows N]` | renders one frame to `out/shots/<id>.png`, prints ms/frame and console errors |
 | `npm run gif -- <id> [--seconds 4 --fps 20 --start 1 --scale 1]` | records `showroom/<id>.gif` (deterministic) |
 | `npm run perf [-- <id>]` | CPU cost per frame at 200×120 for one or all scenes |
+| `docker compose up -d --build` | self-hosting: nginx serving the static site on host port 3002 (`HOST_PORT` to override) |
 
 Viewer keys: `space` pause · `g` glow on/off · `c` code panel · `r` restart · `s` save PNG.
 URL params: `scene, cols, rows, font, glow, seed, t, code=1, capture=1`.
@@ -37,6 +38,8 @@ engine/codepanel.js editor-style panel showing the scene's own source (code=1)
 scenes/index.js     registry — every scene must be listed here, in roadmap order, with a one-line `blurb`
 scenes/_template.js starting point for any new scene
 tools/              serve, shot, gif, perf (Node + Playwright)
+Dockerfile, docker-compose.yml, docker/nginx.conf   deployment only: static files behind nginx
+                    (new top-level files the browser needs must be added to the Dockerfile COPY lines)
 showroom/           committed GIFs, one per finished scene (used by README + gallery)
 out/                scratch output (screenshots), git-ignored
 docs/TECHNIQUES.md  how each technique works, by phase — read the relevant section first

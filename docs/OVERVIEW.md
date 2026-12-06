@@ -60,6 +60,11 @@ Start from `scenes/_template.js`.
 
 Viewer keys: `space` pause · `g` glow · `c` code panel · `r` restart · `s` save PNG.
 
+Self-hosting: `docker compose up -d --build` serves the site with nginx on **TCP 3002**
+(`HOST_PORT` to change it, `/healthz` for the health check). The image holds only the static
+files (`index.html`, `view.html`, `styles.css`, `engine/`, `scenes/`, `showroom/`); see
+`Dockerfile`, `docker-compose.yml` and `docker/nginx.conf`.
+
 ## Workflow with Claude Code
 
 - `CLAUDE.md` is the source of truth: rules, performance budget, art direction, roadmap.

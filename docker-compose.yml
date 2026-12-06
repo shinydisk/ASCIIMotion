@@ -1,0 +1,16 @@
+# docker-compose.yml — host ascii-motion on this machine.
+#   docker compose up -d --build      → http://<server>:3002/
+# Change the host port with HOST_PORT=8080 docker compose up -d
+services:
+  ascii-motion:
+    build: .
+    image: ascii-motion:latest
+    container_name: ascii-motion
+    ports:
+      - "${HOST_PORT:-3002}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

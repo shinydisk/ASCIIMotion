@@ -198,6 +198,7 @@ ascii-motion/
 ├── engine/              grid, loop, shading, noise, math, math3d, raster, codepanel
 ├── scenes/              one file per scene + registry + template
 ├── tools/               serve, shot, gif, perf
+├── docker/ + Dockerfile + docker-compose.yml   self-hosting (nginx, port 3002)
 ├── docs/TECHNIQUES.md   how each effect is built
 ├── docs/OVERVIEW*.md    project overview, EN + FR
 └── showroom/            the GIFs above
@@ -215,6 +216,22 @@ This repo is set up to be grown with [Claude Code](https://claude.com/claude-cod
   - `/new-scene [id]` — next scene of the roadmap: plan, build, visual check loop
   - `/check <id>` — review a scene against the rules
   - `/showroom <id>` — record the GIF, update this README, tick the roadmap, commit
+
+## Self-host with Docker
+
+The image is a small unprivileged nginx serving only the static site (engine, scenes, GIFs):
+no Node, no `node_modules`, no tools. It listens on **TCP 3002** on the host.
+
+```bash
+git clone https://github.com/shinydisk/ascii-motion.git
+cd ascii-motion
+docker compose up -d --build     # → http://<your-server>:3002/
+```
+
+- Update after a `git pull`: `docker compose up -d --build`
+- Another port: `HOST_PORT=8080 docker compose up -d`
+- Health check: `curl http://<your-server>:3002/healthz` → `ok`
+- Files: `Dockerfile`, `docker-compose.yml`, `docker/nginx.conf`, `.dockerignore`
 
 ## Publish on GitHub Pages
 

@@ -1,0 +1,11 @@
+# keep the build context small: the image only needs the static site
+node_modules/
+out/
+tools/
+docs/
+.git/
+.claude/
+*.md
+!LICENSE
+.DS_Store
+*.log

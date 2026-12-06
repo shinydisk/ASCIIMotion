@@ -62,6 +62,11 @@ Point de départ : `scenes/_template.js`.
 
 Touches du viewer : `espace` pause · `g` glow · `c` panneau de code · `r` redémarrer · `s` PNG.
 
+Auto-hébergement : `docker compose up -d --build` sert le site avec nginx sur le **port TCP 3002**
+(`HOST_PORT` pour le changer, `/healthz` pour le contrôle de santé). L'image ne contient que les
+fichiers statiques (`index.html`, `view.html`, `styles.css`, `engine/`, `scenes/`, `showroom/`) ; voir
+`Dockerfile`, `docker-compose.yml` et `docker/nginx.conf`.
+
 ## Travailler avec Claude Code
 
 - `CLAUDE.md` fait foi : règles, budget de performance, direction artistique, roadmap.
