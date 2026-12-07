@@ -60,6 +60,12 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   <sub>Flickering bulbs on swaying wires, warm pools of light on the lawn.</sub>
 </p>
 <br />
+
+<p align="center">
+  <img src="showroom/fireworks.gif" alt="Fireworks" width="820" />
+</p>
+<p align="center">
+  <b>Fireworks</b><br />
   <sub>Shells bursting over a sleeping city — falling trails, lit smoke, a river full of reflections.</sub>
 </p>
 <br />

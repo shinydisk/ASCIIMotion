@@ -121,6 +121,8 @@ Goal: master ramps, colour, noise motion, particles, trails, curves.
 - [x] `campfire` — classic heat-buffer fire, embers rising on noise, warm light on the ground
 - [x] `aurora` — layered noise curtains, vertical streaks, slow colour shifts, reflection in a lake
 - [x] `string-lights` — `hang()` catenary between posts, bulbs flicker, light pools under them
+- [x] `fireworks` — bonus (user request): shells over a sleeping city, closed-form ballistic sparks with drag,
+      trails sampled from the past, flashes lighting smoke and façades, rippled river reflection
 
 ### Phase 2 — 2.5D (layers, parallax, depth buffer, composition)
 Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.

@@ -15,6 +15,8 @@ export const SCENES = [
     blurb: 'Drifting curtains of light over mountains, mirrored in a still lake.' },
   { id: 'string-lights', title: 'String Lights', phase: 1, file: './string-lights.js',
     blurb: 'Flickering bulbs on swaying wires, warm pools of light on the lawn.' },
+  { id: 'fireworks', title: 'Fireworks', phase: 1, file: './fireworks.js',
+    blurb: 'Shells bursting over a sleeping city — falling trails, lit smoke, a river full of reflections.' },
   // Phase 2 — 2.5D
   { id: 'night-forest', title: 'Night Forest', phase: 2, file: './night-forest.js',
     blurb: 'Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.' },
