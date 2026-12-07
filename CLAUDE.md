@@ -134,6 +134,9 @@ Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
       ground. Reference: user's screenshot (pink ASCII cherry tree).
 - [x] `night-train` — bonus (user request): a night train window, five parallax layers (moon, mountains, hills with
       villages, trees, telegraph poles + wires), lamp-lit compartment with curtain and steaming cup
+- [x] `neon-city` — bonus (user request): rainy street, three parallax planes of buildings, flickering neon signs
+      lighting the walls, rain at three depths, streaked reflections on the wet asphalt; street lamps whose cones light
+      the rain, pedestrians under umbrellas, a passing car, fire escapes, rooftop tanks, manhole steam
 
 ### Phase 3 — true 3D
 Goal: projection, z-buffer, lighting, then raymarched SDF scenes.

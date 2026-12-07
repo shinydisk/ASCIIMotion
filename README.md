@@ -106,6 +106,15 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 </p>
 <br />
 
+<p align="center">
+  <img src="showroom/neon-city.gif" alt="Neon City" width="820" />
+</p>
+<p align="center">
+  <b>Neon City</b><br />
+  <sub>A rainy street at night: buzzing neon, umbrellas under the street lamps, a car hissing past, all mirrored on the wet asphalt.</sub>
+</p>
+<br />
+
 ### Phase 3 · 3D
 
 <p align="center">

@@ -26,6 +26,8 @@ export const SCENES = [
     blurb: 'A cherry tree in bloom with a lit cabin, a ladder, string lights and falling petals.' },
   { id: 'night-train', title: 'Night Train', phase: 2, file: './night-train.js',
     blurb: 'The window of a night train: hills, sleeping villages and telegraph poles sliding past at their own speeds.' },
+  { id: 'neon-city', title: 'Neon City', phase: 2, file: './neon-city.js',
+    blurb: 'A rainy street at night: buzzing neon, umbrellas under the street lamps, a car hissing past, all mirrored on the wet asphalt.' },
   // Phase 3 — 3D
   { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js',
     blurb: 'A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.' },
