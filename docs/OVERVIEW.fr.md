@@ -33,7 +33,7 @@ scene.update(t, dt)  →  scene.render(grid)  →  grid.render()
 | Fichier | Rôle |
 |---|---|
 | `grid.js` | `AsciiGrid` : tableaux typés (glyphe, R, G, B, profondeur), atlas de glyphes, bloom |
-| `loop.js` | `createRunner()` : dimensionnement, temps, update/render, mode capture, stats |
+| `loop.js` | `createRunner()` : dimensionnement (en direct, la taille des cellules s’adapte à l’écran, redimensionnement temporisé), temps, update/render, mode capture, stats |
 | `shading.js` | ramps (`RAMPS`, `compileRamp`, `rampGlyph`), `shade`, palettes, `hex()` |
 | `noise.js` | `rng` seedé, `hash2`, `createNoise` → `n1/n2/n3/fbm2` |
 | `math.js` | `clamp/mix/smoothstep`, `hang()` (courbe qui pend), `line()`, `slopeChar()` |
@@ -60,7 +60,10 @@ Point de départ : `scenes/_template.js`.
 | `npm run gif -- <id> [--seconds 4 --fps 20 --scale 1]` | GIF déterministe → `showroom/<id>.gif` |
 | `npm run perf [-- <id>]` | coût CPU par image à 200×120 cellules (budget : **≤ 8 ms**) |
 
-Touches du viewer : `espace` pause · `g` glow · `c` panneau de code · `r` redémarrer · `s` PNG.
+Touches du viewer : `espace` pause · `g` glow · `c` panneau de code · `r` redémarrer · `s` PNG · `f` plein écran · `←` `→` scène précédente / suivante.
+Le viewer fonctionne aussi sur téléphone : un bouton à l’écran pour chaque touche, glisser à gauche / droite pour
+changer de scène, toucher pour afficher ou masquer les commandes (elles s’effacent après 3 s). Sur grand écran, le
+panneau de code se place à côté de la scène.
 
 Auto-hébergement : `docker compose up -d --build` sert le site avec nginx sur le **port TCP 3002**
 (`HOST_PORT` pour le changer, `/healthz` pour le contrôle de santé). L'image ne contient que les
@@ -77,7 +80,7 @@ fichiers statiques (`index.html`, `view.html`, `styles.css`, `engine/`, `scenes/
 
 ## État actuel
 
-_Dernière mise à jour : 2026-12-06_
+_Dernière mise à jour : 2026-12-07_
 
 | Phase | Fait | À venir |
 |---|---|---|
@@ -86,4 +89,4 @@ _Dernière mise à jour : 2026-12-06_
 | 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★ | — |
 | 3 · 3D | ✅ `shaded-sphere`, `mesh`, `whales` ★, `sdf-room`, `turntable` ★, `disco-ball` | — |
 
-Version du moteur : **0.2.0** (voir le changelog dans `CLAUDE.md`).
+Version du moteur : **0.3.0** (voir le changelog dans `CLAUDE.md`).

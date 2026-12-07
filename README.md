@@ -60,6 +60,9 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   <sub>Flickering bulbs on swaying wires, warm pools of light on the lawn.</sub>
 </p>
 <br />
+  <sub>Shells bursting over a sleeping city — falling trails, lit smoke, a river full of reflections.</sub>
+</p>
+<br />
 
 ### Phase 2 · 2.5D
 
@@ -163,9 +166,13 @@ Open the gallery, pick a scene. In the viewer:
 |---|---|
 | `space` | pause / resume |
 | `g` | toggle glow |
-| `c` | show the scene's source code under it |
+| `c` | show the scene's source code beside / under it |
 | `r` | restart |
 | `s` | save a PNG |
+| `f` | fullscreen |
+| `←` `→` | previous / next scene |
+
+On a phone, every key has an on-screen button; swipe left / right to change scene, tap to show or hide the controls.
 
 URL parameters: `?scene=fireflies&cols=160&rows=60&font=8&glow=0.8&seed=3&code=1`
 

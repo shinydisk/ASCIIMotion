@@ -51,6 +51,13 @@ export class AsciiGrid {
     return Uint16Array.from([...str], (c) => this.glyph(c));
   }
 
+  /** Change the cell size (CSS px): rebuilds the glyph atlas. Call resize() afterwards. */
+  setFontSize(fontSize) {
+    if (fontSize === this.fontSize) return;
+    this.fontSize = fontSize;
+    this._buildAtlas();
+  }
+
   resize(cols, rows) {
     this.cols = cols;
     this.rows = rows;

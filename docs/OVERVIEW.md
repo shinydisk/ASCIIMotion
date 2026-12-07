@@ -32,7 +32,7 @@ scene.update(t, dt)  →  scene.render(grid)  →  grid.render()
 | File | Role |
 |---|---|
 | `grid.js` | `AsciiGrid`: typed arrays (glyph, R, G, B, depth), glyph atlas, bloom |
-| `loop.js` | `createRunner()`: sizing, time, update/render, capture stepping, stats |
+| `loop.js` | `createRunner()`: sizing (live mode fits the cell size to the screen, debounced resize), time, update/render, capture stepping, stats |
 | `shading.js` | ramps (`RAMPS`, `compileRamp`, `rampGlyph`), `shade`, palettes, `hex()` |
 | `noise.js` | seeded `rng`, `hash2`, `createNoise` → `n1/n2/n3/fbm2` |
 | `math.js` | `clamp/mix/smoothstep`, `hang()` (sagging curve), `line()`, `slopeChar()` |
@@ -58,7 +58,9 @@ Start from `scenes/_template.js`.
 | `npm run gif -- <id> [--seconds 4 --fps 20 --scale 1]` | deterministic GIF → `showroom/<id>.gif` |
 | `npm run perf [-- <id>]` | CPU cost per frame at 200×120 cells (budget: **≤ 8 ms**) |
 
-Viewer keys: `space` pause · `g` glow · `c` code panel · `r` restart · `s` save PNG.
+Viewer keys: `space` pause · `g` glow · `c` code panel · `r` restart · `s` save PNG · `f` fullscreen · `←` `→` previous / next scene.
+The viewer works on phones too: on-screen buttons for every key, swipe left / right to change scene, tap to
+show or hide the controls (they fade out after 3 s). The code panel sits beside the scene on wide screens.
 
 Self-hosting: `docker compose up -d --build` serves the site with nginx on **TCP 3002**
 (`HOST_PORT` to change it, `/healthz` for the health check). The image holds only the static
@@ -75,7 +77,7 @@ files (`index.html`, `view.html`, `styles.css`, `engine/`, `scenes/`, `showroom/
 
 ## Current state
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-07_
 
 | Phase | Done | Next |
 |---|---|---|
@@ -84,4 +86,4 @@ _Last updated: 2026-12-06_
 | 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★ | — |
 | 3 · 3D | ✅ `shaded-sphere`, `mesh`, `whales` ★, `sdf-room`, `turntable` ★, `disco-ball` | — |
 
-Engine version: **0.2.0** (see the changelog in `CLAUDE.md`).
+Engine version: **0.3.0** (see the changelog in `CLAUDE.md`).

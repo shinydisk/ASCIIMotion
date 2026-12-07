@@ -5,6 +5,13 @@
 import { AsciiGrid } from './grid.js';
 import { rng, createNoise } from './noise.js';
 
+// live sizing: a cell is ~0.6 × 1.05 font sizes; keep at least MIN_COLS columns and at most MAX_CELLS cells
+const CELL_W = 0.6;
+const CELL_H = 1.05;
+const MIN_COLS = 100;
+const MAX_CELLS = 200 * 120; // the perf budget grid
+const MIN_FONT = 5;
+
 /**
  * @param {HTMLCanvasElement} canvas
  * @param {object} scene   the scene's default export (see scenes/_template.js)
@@ -31,10 +38,23 @@ export function createRunner(canvas, scene, params = {}, container = null) {
   let last = 0;
   const stats = { fps: 0, renderMs: 0, frames: 0 };
 
-  function size() {
-    const cols = params.cols || (capture ? opts.captureCols || 120 : Math.floor(((container ? container.clientWidth : window.innerWidth) * dpr) / grid.cw));
-    const rows = params.rows || (capture ? opts.captureRows || 50 : Math.floor(((container ? container.clientHeight : window.innerHeight) * dpr) / grid.ch));
-    grid.resize(Math.max(8, cols), Math.max(4, rows));
+  // live mode picks the cell size from the screen: enough columns on a phone, not too many cells on a 4K monitor
+  function fitFont(w, h) {
+    const base = opts.fontSize ?? 10;
+    if (capture || params.font) return params.font ?? base;
+    let f = Math.min(base, w / (CELL_W * MIN_COLS)); // a narrow phone still gets ~MIN_COLS columns
+    f = Math.max(f, Math.sqrt((w * h) / (CELL_W * CELL_H * MAX_CELLS))); // a huge screen stays within the perf budget
+    return Math.max(MIN_FONT, Math.round(f * 2) / 2);
+  }
+
+  function size(force = true) {
+    const w = container ? container.clientWidth : window.innerWidth;
+    const h = container ? container.clientHeight : window.innerHeight;
+    grid.setFontSize(fitFont(w, h));
+    const cols = Math.max(8, params.cols || (capture ? opts.captureCols || 120 : Math.floor((w * dpr) / grid.cw)));
+    const rows = Math.max(4, params.rows || (capture ? opts.captureRows || 50 : Math.floor((h * dpr) / grid.ch)));
+    if (!force && cols === grid.cols && rows === grid.rows) return; // same grid: keep the scene's state
+    grid.resize(cols, rows);
     grid.clear();
     scene.init?.({ grid, rand: rng(seed), noise: createNoise(seed), t, params });
   }
@@ -59,7 +79,16 @@ export function createRunner(canvas, scene, params = {}, container = null) {
   }
 
   size();
-  if (!capture) window.addEventListener('resize', () => size());
+  // resizes come in bursts (window drag, phone rotation, toolbars): wait for the last one
+  let pending = 0;
+  if (!capture) {
+    const later = () => {
+      clearTimeout(pending);
+      pending = setTimeout(() => size(false), 120);
+    };
+    window.addEventListener('resize', later);
+    if (container && typeof ResizeObserver !== 'undefined') new ResizeObserver(later).observe(container);
+  }
 
   return {
     grid,

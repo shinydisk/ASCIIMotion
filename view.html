@@ -2,22 +2,36 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060a" />
     <title>ascii-motion · viewer</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body class="viewer">
     <main id="layout">
-      <section id="stage"><canvas id="screen"></canvas></section>
+      <section id="stage">
+        <canvas id="screen"></canvas>
+        <div id="ui" hidden>
+          <header class="v-top">
+            <a class="v-btn v-back" href="./index.html" title="Back to the gallery"><i>←</i><span>gallery</span></a>
+            <div class="v-title"><b id="v-title"></b><span id="v-sub"></span></div>
+            <span id="hud-fps"></span>
+          </header>
+          <a class="v-nav v-prev" id="v-prev" title="Previous scene (←)" aria-label="Previous scene">‹</a>
+          <a class="v-nav v-next" id="v-next" title="Next scene (→)" aria-label="Next scene">›</a>
+          <nav class="v-bar" aria-label="Controls">
+            <button data-act="pause" title="Pause (space)"><i>❚❚</i><span>pause</span><kbd>space</kbd></button>
+            <button data-act="glow" title="Glow on/off (g)"><i>✺</i><span>glow</span><kbd>g</kbd></button>
+            <button data-act="code" title="Show the code (c)"><i>{ }</i><span>code</span><kbd>c</kbd></button>
+            <button data-act="restart" title="Restart (r)"><i>↺</i><span>restart</span><kbd>r</kbd></button>
+            <button data-act="save" title="Save a PNG (s)"><i>⤓</i><span>png</span><kbd>s</kbd></button>
+            <button data-act="full" title="Fullscreen (f)"><i>⛶</i><span>full</span><kbd>f</kbd></button>
+          </nav>
+        </div>
+      </section>
       <section id="code" class="codepanel" hidden></section>
     </main>
-    <div id="hud" hidden>
-      <a href="./index.html">← gallery</a>
-      <span id="hud-title"></span>
-      <span id="hud-fps"></span>
-      <span class="keys">space pause · g glow · c code · r restart · s png</span>
-    </div>
     <pre id="error" hidden></pre>
 
     <script type="module">
@@ -33,12 +47,18 @@
         const { entry, scene, url } = await loadScene(id);
         document.title = `ascii-motion · ${entry.title}`;
 
+        // the code panel is built the first time it is shown, then only toggled
         let panel = null;
-        if (params.code && !params.capture) {
-          $('#code').hidden = false;
-          document.body.classList.add('with-code');
-          panel = await createCodePanel($('#code'), url, `${entry.id}.js`);
+        async function showCode(on) {
+          if (on && !panel) panel = await createCodePanel($('#code'), url, `${entry.id}.js`);
+          $('#code').hidden = !on;
+          document.body.classList.toggle('with-code', on);
+          $('[data-act="code"]').classList.toggle('on', on);
+          const u = new URL(location.href);
+          on ? u.searchParams.set('code', '1') : u.searchParams.delete('code');
+          history.replaceState(null, '', u.href);
         }
+        if (params.code && !params.capture) await showCode(true);
 
         const runner = createRunner($('#screen'), scene, params, params.capture ? null : $('#stage'));
 
@@ -67,34 +87,104 @@
         };
 
         if (!params.capture) {
-          $('#hud').hidden = false;
-          $('#hud-title').textContent = `${entry.title} · phase ${entry.phase}`;
-          runner.start();
-          let last = performance.now();
-          (function hud(now) {
-            const dt = (now - last) / 1000;
-            last = now;
-            $('#hud-fps').textContent = `${Math.round(runner.stats.fps)} fps · ${runner.stats.renderMs.toFixed(1)} ms · ${runner.grid.cols}×${runner.grid.rows}`;
-            panel?.update(dt, runner.stats.fps);
-            requestAnimationFrame(hud);
-          })(last);
+          // neighbours in the roadmap, wrapping around, for the ‹ › arrows and swipes
+          const at = SCENES.findIndex((s) => s.id === id);
+          const sceneUrl = (k) => {
+            const u = new URL(location.href);
+            u.searchParams.set('scene', SCENES[(at + k + SCENES.length) % SCENES.length].id);
+            return u.href;
+          };
+          const go = (k) => (location.href = sceneUrl(k));
+          $('#v-prev').href = sceneUrl(-1);
+          $('#v-next').href = sceneUrl(1);
 
-          addEventListener('keydown', (e) => {
-            if (e.key === ' ') runner.running ? runner.stop() : runner.start();
-            if (e.key === 'g') runner.grid.glow = runner.grid.glow > 0 ? 0 : scene.options?.glow ?? 0.6;
-            if (e.key === 'r') runner.restart();
-            if (e.key === 'c') {
-              const u = new URL(location.href);
-              u.searchParams.set('code', params.code ? '0' : '1');
-              location.href = u.href;
-            }
-            if (e.key === 's') {
+          $('#ui').hidden = false;
+          $('#v-title').textContent = entry.title;
+          $('#v-sub').textContent = `phase ${entry.phase} · ${at + 1}/${SCENES.length}`;
+          runner.start();
+
+          const fullOk = document.fullscreenEnabled;
+          if (!fullOk) $('[data-act="full"]').remove();
+
+          // every control, whether it comes from a key, a button or a gesture
+          const actions = {
+            pause() {
+              runner.running ? runner.stop() : runner.start();
+              const b = $('[data-act="pause"]');
+              b.classList.toggle('on', !runner.running);
+              b.querySelector('i').textContent = runner.running ? '❚❚' : '▶';
+              b.querySelector('span').textContent = runner.running ? 'pause' : 'play';
+            },
+            glow() {
+              runner.grid.glow = runner.grid.glow > 0 ? 0 : scene.options?.glow ?? 0.6;
+              $('[data-act="glow"]').classList.toggle('on', runner.grid.glow === 0);
+            },
+            code: () => showCode($('#code').hidden),
+            restart: () => runner.restart(),
+            save() {
               const a = document.createElement('a');
               a.download = `${id}.png`;
               a.href = $('#screen').toDataURL('image/png');
               a.click();
+            },
+            full() {
+              if (!fullOk) return;
+              document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+            },
+          };
+          document.querySelectorAll('.v-bar button').forEach((b) =>
+            b.addEventListener('click', (e) => {
+              e.stopPropagation();
+              actions[b.dataset.act]();
+              wake();
+            }),
+          );
+
+          const KEYS = { ' ': 'pause', g: 'glow', c: 'code', r: 'restart', s: 'save', f: 'full' };
+          addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (e.key === 'ArrowLeft') return go(-1);
+            if (e.key === 'ArrowRight') return go(1);
+            if (e.key === 'Escape' && !$('#code').hidden) return showCode(false);
+            const act = KEYS[e.key.toLowerCase()];
+            if (act) {
+              e.preventDefault();
+              actions[act]();
+              wake();
             }
           });
+
+          // the controls fade out after a few quiet seconds; a move, a key or a tap brings them back
+          let idle = 0;
+          function wake() {
+            document.body.classList.remove('idle');
+            clearTimeout(idle);
+            idle = setTimeout(() => document.body.classList.add('idle'), 3000);
+          }
+          addEventListener('pointermove', (e) => e.pointerType === 'mouse' && wake());
+          wake();
+
+          // on the scene itself: a tap toggles the controls, a horizontal swipe changes scene
+          const stage = $('#stage');
+          let x0 = 0, y0 = 0, t0 = 0;
+          stage.addEventListener('pointerdown', (e) => ((x0 = e.clientX), (y0 = e.clientY), (t0 = performance.now())));
+          stage.addEventListener('pointerup', (e) => {
+            if (e.target.closest('a, button')) return;
+            const dx = e.clientX - x0, dy = e.clientY - y0;
+            if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && performance.now() - t0 < 600) return go(dx < 0 ? 1 : -1);
+            if (Math.hypot(dx, dy) < 10 && e.pointerType !== 'mouse') {
+              document.body.classList.contains('idle') ? wake() : document.body.classList.add('idle');
+            }
+          });
+
+          let last = performance.now();
+          (function hud(now) {
+            const dt = (now - last) / 1000;
+            last = now;
+            $('#hud-fps').textContent = `${Math.round(runner.stats.fps)} fps · ${runner.grid.cols}×${runner.grid.rows}`;
+            panel?.update(dt, runner.stats.fps);
+            requestAnimationFrame(hud);
+          })(last);
         } else {
           document.body.classList.add('capture');
           runner.step(1);

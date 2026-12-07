@@ -22,13 +22,14 @@ before any change; it is the source of truth for scope, rules and progress.
 | `npm run perf [-- <id>]` | CPU cost per frame at 200×120 for one or all scenes |
 | `docker compose up -d --build` | self-hosting: nginx serving the static site on host port 3002 (`HOST_PORT` to override) |
 
-Viewer keys: `space` pause · `g` glow on/off · `c` code panel · `r` restart · `s` save PNG.
+Viewer keys: `space` pause · `g` glow on/off · `c` code panel · `r` restart · `s` save PNG · `f` fullscreen · `←/→` prev/next scene.
+The viewer is responsive: touch toolbar, swipe between scenes, code panel beside the scene on wide screens.
 URL params: `scene, cols, rows, font, glow, seed, t, code=1, capture=1`.
 
 ## Architecture
 ```
 engine/grid.js      AsciiGrid: typed arrays (chars, r, g, b, depth) → pixels via glyph atlas, + bloom
-engine/loop.js      createRunner(): sizing, time, update/render, capture stepping, stats
+engine/loop.js      createRunner(): sizing (live: cell size fitted to the screen), time, update/render, capture stepping, stats
 engine/shading.js   RAMPS, compileRamp, rampGlyph, shade, palettes, hex()
 engine/noise.js     rng(seed), hash2, createNoise(seed) → n1/n2/n3/fbm2
 engine/math.js      clamp/mix/smoothstep, hang() (sagging curve), line(), slopeChar()
@@ -156,6 +157,9 @@ URL param, stack or rule change in this file, folder structure change.
 - 0.1.0 — initial engine: AsciiGrid (atlas, bloom, depth buffer), runner, noise, math, math3d, code panel.
 - 0.2.0 — `engine/raster.js`: `rasterTriangle()` + `meshNormals()`; `camera().projectTo()` (allocation-free
   projection). Used by `mesh`, next by `whales`.
+- 0.3.0 — responsive viewer: `AsciiGrid.setFontSize()`; in live mode `createRunner()` fits the cell size to the
+  screen (≥ 100 columns on phones, ≤ 200×120 cells on big monitors; `?font=` still wins, capture mode unchanged),
+  debounces resizes and keeps the scene state when the grid size does not change.
 
 ## Working style
 - One scene per session/branch. Plan in 3–6 bullet points before coding a new scene.
