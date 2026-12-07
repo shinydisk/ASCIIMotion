@@ -20,6 +20,8 @@ const BEAM = hex('#ffd98a');
 const RED = hex('#d8363a');
 const WHITE = hex('#dfe3ec');
 const GRASS = hex('#2c4a3a');
+const ROCK = hex('#5e4c40'); // warm grey-brown: the land must never read as water
+const ROCK_LIT = hex('#b8aa98'); // the same rock in full moonlight
 const PORT = hex('#ff3a3a');
 const STARBOARD = hex('#3aff7a');
 const WARM = hex('#ffc070');
@@ -39,6 +41,7 @@ let cliffLeft; // per row: first cliff column (COLS when the row has no cliff)
 let rockTop; // per column: top row of the foreground rocks
 let headland; // per column: top row of the far headland
 let cliffLit; // per cell: static moonlight on the cliff's rock (-1 = empty)
+let cliffGl; // per cell: baked rock glyph
 let fogTex; // precomputed fog density, twice as wide so it can drift
 let moon; // baked once in init
 let stars = [];
@@ -61,7 +64,7 @@ export default {
     rampHaze = compileRamp(grid, ' .·:;+');
     rampSea = compileRamp(grid, ' .-~=≈'.replace('≈', '~'));
     rampFoam = compileRamp(grid, ' .·:*o');
-    rampRock = compileRamp(grid, ' .,:;%#');
+    rampRock = compileRamp(grid, ' .,:;=%#');
     G = {
       dot: grid.glyph('.'), plus: grid.glyph('+'), bar: grid.glyph('|'), under: grid.glyph('_'), dash: grid.glyph('-'),
       eq: grid.glyph('='), lb: grid.glyph('['), rb: grid.glyph(']'), hat: grid.glyph('^'), fwd: grid.glyph('/'),
@@ -99,13 +102,19 @@ export default {
     }
     // the cliff never moves: bake its strata and moonlight once
     cliffLit = new Float32Array(COLS * ROWS).fill(-1);
+    cliffGl = new Uint16Array(COLS * ROWS);
     for (let x = 0; x < COLS; x++) {
       for (let y = Math.ceil(cliffTop[x]); y < ROWS; y++) {
+        const i = y * COLS + x;
         const from = x - cliffLeft[y];
-        const rim = from < 2 ? 1 - from * 0.4 : 0; // the face catches the moon
+        const face = Math.exp(-from / 3.5); // the face toward the moon catches it, fading inward
         const strata = 0.5 + 0.5 * Math.sin(y * 1.7 + noise.n2(x * 0.15, y * 0.2) * 3);
-        if (rim > 0) cliffLit[y * COLS + x] = 0.5 + rim * 0.35;
-        else if (hash2(x, y, 51) < 0.3 * strata) cliffLit[y * COLS + x] = 0.05 + strata * 0.06;
+        const crack = strata > 0.93; // thin horizontal seams between the layers
+        const h = hash2(x, y, 51);
+        if (!crack && face < 0.3 && h > 0.55 + strata * 0.4) continue; // a few holes keep it textured
+        const lit = 0.1 + strata * 0.12 + face * 0.75 + (h - 0.5) * 0.08;
+        cliffLit[i] = clamp(lit);
+        cliffGl[i] = crack ? G.under : rampGlyph(rampRock, clamp(0.35 + lit * 0.8));
       }
     }
     towerBase = Math.round(cliffTop[towerX]);
@@ -268,7 +277,9 @@ export default {
           grid.putZ(x, y, 0.5, 0, 0, 0, 0);
           continue;
         }
-        grid.putZ(x, y, 0.5, rampGlyph(rampRock, clamp(0.2 + lit * 1.4)), MOONLIGHT[0] * lit * 0.55, MOONLIGHT[1] * lit * 0.55, MOONLIGHT[2] * lit * 0.65);
+        const m = clamp((lit - 0.3) * 1.6); // shadowed brown → moonlit pale grey
+        const k = 0.35 + lit * 0.9;
+        grid.putZ(x, y, 0.5, cliffGl[y * COLS + x], (ROCK[0] + (ROCK_LIT[0] - ROCK[0]) * m) * k, (ROCK[1] + (ROCK_LIT[1] - ROCK[1]) * m) * k, (ROCK[2] + (ROCK_LIT[2] - ROCK[2]) * m) * k);
       }
     }
 
@@ -295,7 +306,7 @@ export default {
     grid.putZ(towerX, LY, 0.43, G.head, BEAM[0] * lampK, BEAM[1] * lampK, BEAM[2] * lampK);
     grid.putZ(towerX + 1, LY, 0.43, G.mid, BEAM[0] * lampK * 0.6, BEAM[1] * lampK * 0.5, BEAM[2] * lampK * 0.3);
 
-    // ---- foreground rocks: black, rough, a moonlit rim ----
+    // ---- foreground rocks: dark brown boulders, a moonlit rim ----
     for (let x = 0; x < COLS; x++) {
       const top = rockTop[x];
       if (top >= ROWS) continue;
@@ -303,9 +314,12 @@ export default {
         const ly = y - top;
         const rim = ly < 1;
         const h = hash2(x, y, 61);
-        const lit = rim ? 0.7 : 0.05 * (1 - ly / 6);
-        const gl = rim ? (h < 0.5 ? G.under : G.dash) : h < 0.25 && lit > 0.02 ? rampGlyph(rampRock, 0.3 + h * 2) : 0;
-        grid.putZ(x, y, 0.1, gl, MOONLIGHT[0] * lit, MOONLIGHT[1] * lit, MOONLIGHT[2] * lit * 1.1);
+        if (rim) {
+          grid.putZ(x, y, 0.1, h < 0.5 ? G.under : G.dash, ROCK_LIT[0] * 0.8, ROCK_LIT[1] * 0.8, ROCK_LIT[2] * 0.8);
+          continue;
+        }
+        const lit = 0.18 + 0.3 * Math.exp(-ly / 2.5) + h * 0.1; // the top of each boulder still catches some moon
+        grid.putZ(x, y, 0.1, h < 0.12 ? 0 : rampGlyph(rampRock, 0.3 + lit), ROCK[0] * (0.3 + lit), ROCK[1] * (0.3 + lit), ROCK[2] * (0.3 + lit));
       }
     }
     // a wave bursts on the rocks: spray flies up in arcs and falls back
