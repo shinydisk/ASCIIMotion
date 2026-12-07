@@ -24,6 +24,8 @@ export const SCENES = [
     blurb: 'Slanted god rays, a rippling surface, caustics, seaweed and a passing school of fish.' },
   { id: 'treehouse', title: 'Treehouse', phase: 2, file: './treehouse.js',
     blurb: 'A cherry tree in bloom with a lit cabin, a ladder, string lights and falling petals.' },
+  { id: 'night-train', title: 'Night Train', phase: 2, file: './night-train.js',
+    blurb: 'The window of a night train: hills, sleeping villages and telegraph poles sliding past at their own speeds.' },
   // Phase 3 — 3D
   { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js',
     blurb: 'A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.' },

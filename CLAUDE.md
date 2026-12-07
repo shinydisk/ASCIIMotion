@@ -132,6 +132,8 @@ Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
       lit from above, letter-drawn trunk that forks), a wooden cabin with a lit window nested in the
       branches, ladder, string lights, fireflies, full moon, falling petals, a disc of petals on the
       ground. Reference: user's screenshot (pink ASCII cherry tree).
+- [x] `night-train` — bonus (user request): a night train window, five parallax layers (moon, mountains, hills with
+      villages, trees, telegraph poles + wires), lamp-lit compartment with curtain and steaming cup
 
 ### Phase 3 — true 3D
 Goal: projection, z-buffer, lighting, then raymarched SDF scenes.

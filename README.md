@@ -97,6 +97,15 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 </p>
 <br />
 
+<p align="center">
+  <img src="showroom/night-train.gif" alt="Night Train" width="820" />
+</p>
+<p align="center">
+  <b>Night Train</b><br />
+  <sub>The window of a night train: hills, sleeping villages and telegraph poles sliding past at their own speeds.</sub>
+</p>
+<br />
+
 ### Phase 3 · 3D
 
 <p align="center">
