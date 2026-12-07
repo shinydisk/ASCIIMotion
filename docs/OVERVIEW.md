@@ -38,6 +38,7 @@ scene.update(t, dt)  →  scene.render(grid)  →  grid.render()
 | `math.js` | `clamp/mix/smoothstep`, `hang()` (sagging curve), `line()`, `slopeChar()` |
 | `math3d.js` | vectors, `camera()` (`project`, allocation-free `projectTo`, `ray`), SDFs, `raymarch()`, `sdfNormal()`, `softShadow()` (phase 3) |
 | `raster.js` | `rasterTriangle()`: triangles drawn in cell space with barycentric weights and back-face culling; `meshNormals()` (phase 3) |
+| `moon.js` | `createMoon()` bakes a moon once (phase, soft terminator, maria, earthshine, halo); `drawMoon()` copies it into the grid each frame. Shared by every night scene |
 | `codepanel.js` | editor-style panel showing the scene's own source (`code=1`) |
 
 ## Scenes (`scenes/`)
@@ -86,4 +87,4 @@ _Last updated: 2026-12-07_
 | 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★, `night-train`, `neon-city`, `lighthouse` | — |
 | 3 · 3D | ✅ `shaded-sphere`, `mesh`, `whales` ★, `sdf-room`, `turntable` ★, `disco-ball` | — |
 
-Engine version: **0.3.0** (see the changelog in `CLAUDE.md`).
+Engine version: **0.4.0** (see the changelog in `CLAUDE.md`).

@@ -7,6 +7,7 @@
 import { compileRamp, rampGlyph, hex } from '../engine/shading.js';
 import { clamp, smoothstep, TAU } from '../engine/math.js';
 import { hash2 } from '../engine/noise.js';
+import { createMoon, drawMoon } from '../engine/moon.js';
 
 const SKY_TOP = hex('#02040c');
 const SKY_LOW = hex('#13284a');
@@ -29,7 +30,7 @@ const SPRAY = 110;
 const HULL = '\\_____/';
 
 let noise;
-let rampHaze, rampSea, rampFoam, rampRock, rampMoon;
+let rampHaze, rampSea, rampFoam, rampRock;
 let G, hullGlyphs;
 let COLS = 0, ROWS = 0, ASPECT = 0.6;
 let horizon; // first sea row
@@ -39,7 +40,7 @@ let rockTop; // per column: top row of the foreground rocks
 let headland; // per column: top row of the far headland
 let cliffLit; // per cell: static moonlight on the cliff's rock (-1 = empty)
 let fogTex; // precomputed fog density, twice as wide so it can drift
-let moonTex; // precomputed moon surface brightness
+let moon; // baked once in init
 let stars = [];
 let moonX, moonY, moonR;
 let LX, LY; // the lamp
@@ -61,7 +62,6 @@ export default {
     rampSea = compileRamp(grid, ' .-~=≈'.replace('≈', '~'));
     rampFoam = compileRamp(grid, ' .·:*o');
     rampRock = compileRamp(grid, ' .,:;%#');
-    rampMoon = compileRamp(grid, ' .:*%#@');
     G = {
       dot: grid.glyph('.'), plus: grid.glyph('+'), bar: grid.glyph('|'), under: grid.glyph('_'), dash: grid.glyph('-'),
       eq: grid.glyph('='), lb: grid.glyph('['), rb: grid.glyph(']'), hat: grid.glyph('^'), fwd: grid.glyph('/'),
@@ -116,8 +116,7 @@ export default {
     moonX = Math.round(COLS * 0.2);
     moonY = Math.round(ROWS * 0.11);
     moonR = ROWS * 0.075;
-    moonTex = new Float32Array(64 * 64);
-    for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) moonTex[y * 64 + x] = noise.fbm2(x * 0.09 + 11, y * 0.09, 4);
+    moon = createMoon(grid, noise, { x: moonX, y: moonY, r: moonR, phase: 1, color: MOON, halo: MOONLIGHT, haloK: 0.3 });
 
     const CW = COLS * 2;
     fogTex = new Float32Array(CW * horizon);
@@ -179,23 +178,8 @@ export default {
       grid.put(s.x, s.y, tw > 0.85 ? G.plus : G.dot, STAR[0] * (0.2 + 0.4 * tw), STAR[1] * (0.2 + 0.4 * tw), STAR[2] * (0.25 + 0.4 * tw));
     }
 
-    // ---- the moon: a shaded disc with soft maria, and a halo ----
-    const R3 = moonR * 3.2;
-    for (let y = Math.floor(moonY - R3); y <= moonY + R3; y++) {
-      for (let x = Math.floor(moonX - R3 / ASPECT); x <= moonX + R3 / ASPECT; x++) {
-        if (x < 0 || y < 0 || x >= COLS || y >= horizon) continue;
-        const dx = (x - moonX) * ASPECT, dy = y - moonY;
-        const d = Math.sqrt(dx * dx + dy * dy) / moonR;
-        if (d < 1) {
-          const m = moonTex[(((dy / moonR) * 0.5 + 0.5) * 63 | 0) * 64 + ((((dx / moonR) * 0.5 + 0.5) * 63) | 0)];
-          const lum = (0.7 + 0.3 * Math.sqrt(1 - d * d)) * (0.7 + (m - 0.5) * 1.4);
-          grid.put(x, y, rampGlyph(rampMoon, clamp(lum)), MOON[0] * lum, MOON[1] * lum, MOON[2] * lum);
-        } else if (d < 3.2) {
-          const h = Math.pow(1 - (d - 1) / 2.2, 2.2) * 0.3;
-          if (h > 0.02) grid.add(x, y, rampGlyph(rampHaze, h * 2.5), MOONLIGHT[0] * h, MOONLIGHT[1] * h, MOONLIGHT[2] * h * 1.1);
-        }
-      }
-    }
+    // ---- the moon and its halo ----
+    drawMoon(grid, moon);
 
     // ---- the far headland: a dark line on the horizon with a few windows ----
     for (let x = 0; x < COLS; x++) {

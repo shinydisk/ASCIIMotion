@@ -35,6 +35,7 @@ engine/noise.js     rng(seed), hash2, createNoise(seed) → n1/n2/n3/fbm2
 engine/math.js      clamp/mix/smoothstep, hang() (sagging curve), line(), slopeChar()
 engine/math3d.js    phase 3: vectors, camera() (project / projectTo / ray), SDFs, raymarch(), sdfNormal(), softShadow()
 engine/raster.js    phase 3: rasterTriangle() (cell-space triangles, barycentrics, culling), meshNormals()
+engine/moon.js      createMoon() bakes a moon once (phase, limb, maria, earthshine, halo), drawMoon() copies it each frame
 engine/codepanel.js editor-style panel showing the scene's own source (code=1)
 scenes/index.js     registry — every scene must be listed here, in roadmap order, with a one-line `blurb`
 scenes/_template.js starting point for any new scene
@@ -169,6 +170,9 @@ URL param, stack or rule change in this file, folder structure change.
 - 0.3.0 — responsive viewer: `AsciiGrid.setFontSize()`; in live mode `createRunner()` fits the cell size to the
   screen (≥ 100 columns on phones, ≤ 200×120 cells on big monitors; `?font=` still wins, capture mode unchanged),
   debounces resizes and keeps the scene state when the grid size does not change.
+- 0.4.0 — `engine/moon.js`: `createMoon()` / `drawMoon()`, one baked moon style (phase, soft terminator, maria,
+  earthshine, halo; optional depth, mask and per-column floor). Used by fireflies, night-forest, treehouse, night-train
+  and lighthouse, which now share the same moon (each with its own phase and colour).
 
 ## Working style
 - One scene per session/branch. Plan in 3–6 bullet points before coding a new scene.

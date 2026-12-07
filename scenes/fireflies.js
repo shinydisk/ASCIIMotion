@@ -5,6 +5,7 @@
 import { RAMPS, compileRamp, rampGlyph, hex } from '../engine/shading.js';
 import { clamp, TAU } from '../engine/math.js';
 import { hash2 } from '../engine/noise.js';
+import { createMoon, drawMoon } from '../engine/moon.js';
 
 const MOON = hex('#fff1c4');
 const HALO = hex('#b7a878');
@@ -15,7 +16,8 @@ const GRASS = hex('#4fa83a');
 const FLY = hex('#f4ff8a');
 const FLY_LIGHT = hex('#b8e04a');
 
-let noise, rampFine, rampSoft, rampLeaf;
+let noise, rampSoft, rampLeaf;
+let moon; // baked once in init
 let G; // glyph cache
 let stars = [];
 let flies = [];
@@ -30,7 +32,6 @@ export default {
 
   init({ grid, rand, noise: n }) {
     noise = n;
-    rampFine = compileRamp(grid, RAMPS.fine);
     rampSoft = compileRamp(grid, RAMPS.soft);
     rampLeaf = compileRamp(grid, RAMPS.leaf);
     G = {
@@ -53,6 +54,9 @@ export default {
       bladeH[x] = rows * 0.1 + noise.n1(x * 0.23) * rows * 0.16 + hash2(x, 1) * rows * 0.06;
       bladeGap[x] = hash2(x, 2) < 0.12 ? 1 : 0;
     }
+
+    // a gibbous moon lit from the left: baked once, it never moves
+    moon = createMoon(grid, noise, { x: cols * 0.78, y: rows * 0.24, r: rows * 0.13, phase: 0.82, light: 2.9, color: MOON, halo: HALO, haloK: 0.32 });
 
     // stars only live above the far hills
     stars = [];
@@ -94,9 +98,9 @@ export default {
   },
 
   render(grid, t) {
-    const { cols, rows, aspect } = grid;
+    const { aspect } = grid;
     drawStars(grid, t);
-    drawMoon(grid, cols * 0.78, rows * 0.24, rows * 0.13, aspect);
+    drawMoon(grid, moon);
     drawHills(grid);
     drawGrass(grid, t);
     drawFlies(grid, aspect);
@@ -110,31 +114,6 @@ function drawStars(grid, t) {
     const lum = s.big ? 0.55 + 0.45 * tw : 0.15 + 0.35 * tw;
     const g = s.big ? (tw > 0.6 ? G.star : G.plus) : tw > 0.7 ? G.mid : G.dot;
     grid.put(s.x, s.y, g, STAR[0] * lum, STAR[1] * lum, STAR[2] * lum);
-  }
-}
-
-// the moon: a bright disc with noisy maria, wrapped in a halo that fades out
-function drawMoon(grid, mx, my, R, aspect) {
-  const reach = R * 3.2;
-  const x0 = Math.floor(mx - reach / aspect);
-  const x1 = Math.ceil(mx + reach / aspect);
-  const y0 = Math.floor(my - reach);
-  const y1 = Math.ceil(my + reach);
-  for (let y = y0; y <= y1; y++) {
-    for (let x = x0; x <= x1; x++) {
-      const d = Math.hypot((x - mx) * aspect, y - my) / R;
-      if (d < 1) {
-        const sphere = Math.sqrt(1 - d * d);
-        const maria = noise.fbm2(x * 0.18 * aspect + 40, y * 0.18 + 40, 3);
-        const lum = clamp(0.55 + 0.45 * sphere - (maria - 0.45) * 0.7);
-        grid.put(x, y, rampGlyph(rampFine, 0.55 + lum * 0.45), MOON[0] * lum, MOON[1] * lum, MOON[2] * lum);
-      } else if (d < 3.2) {
-        const h = 0.32 * Math.exp(-(d - 1) * 1.5);
-        if (h < 0.03) continue;
-        const g = rampGlyph(rampSoft, h * 2.2);
-        if (g) grid.put(x, y, g, HALO[0] * h, HALO[1] * h, HALO[2] * h);
-      }
-    }
   }
 }
 

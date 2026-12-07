@@ -8,6 +8,7 @@
 import { RAMPS, compileRamp, rampGlyph, hex } from '../engine/shading.js';
 import { clamp, hang, TAU } from '../engine/math.js';
 import { hash2 } from '../engine/noise.js';
+import { createMoon, drawMoon } from '../engine/moon.js';
 
 const MOON = hex('#f2f0ff');
 const HALO = hex('#9a8fc0');
@@ -50,6 +51,7 @@ let G, TG;
 let COLS = 0, ROWS = 0, ASPECT = 0.6;
 let stars = [];
 let moonX = 0, moonY = 0, moonR = 0;
+let moon; // baked once in init
 // canopy, precomputed: one entry per covered cell
 let cCount = 0;
 let cIdx, cLum, cWarm, cTex;
@@ -101,6 +103,7 @@ export default {
     moonX = COLS * 0.13;
     moonY = ROWS * 0.15;
     moonR = ROWS * 0.075;
+    moon = createMoon(grid, noise, { x: moonX, y: moonY, r: moonR, phase: 1, color: MOON, halo: HALO, haloK: 0.3 });
     stars = [];
     for (let i = 0, n2 = Math.round(COLS * ROWS * 0.006); i < n2; i++) stars.push({ x: (rand() * COLS) | 0, y: (rand() * ROWS * 0.7) | 0, ph: rand() * TAU, sp: 0.4 + rand() * 1.2 });
 
@@ -306,21 +309,7 @@ function drawSky(grid, t) {
     const lum = 0.1 + 0.25 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
     grid.putZ(s.x, s.y, 1, lum > 0.3 ? G.plus : G.dot, STAR[0] * lum, STAR[1] * lum, STAR[2] * lum);
   }
-  const reach = moonR * 3.2;
-  for (let y = Math.floor(moonY - reach); y <= moonY + reach; y++) {
-    for (let x = Math.floor(moonX - reach / ASPECT); x <= moonX + reach / ASPECT; x++) {
-      const d = Math.hypot((x - moonX) * ASPECT, y - moonY) / moonR;
-      if (d < 1) {
-        const lum = 0.6 + 0.25 * Math.sqrt(1 - d * d) - (noise.fbm2(x * 0.3 * ASPECT, y * 0.3, 3) - 0.45) * 0.5;
-        grid.putZ(x, y, 0.99, G.at, MOON[0] * lum * 0.85, MOON[1] * lum * 0.85, MOON[2] * lum * 0.9);
-      } else {
-        const h = 0.26 * Math.exp(-(d - 1) * 1.4);
-        if (h < 0.03) continue;
-        const g = rampGlyph(rampSoft, h * 2.4);
-        if (g) grid.putZ(x, y, 0.995, g, HALO[0] * h, HALO[1] * h, HALO[2] * h);
-      }
-    }
-  }
+  drawMoon(grid, moon, 0.99);
 }
 
 // the petal carpet: pink, warmer where the window light reaches

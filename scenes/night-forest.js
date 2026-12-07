@@ -7,6 +7,7 @@
 import { RAMPS, compileRamp, rampGlyph, hex } from '../engine/shading.js';
 import { clamp, smoothstep, TAU } from '../engine/math.js';
 import { hash2 } from '../engine/noise.js';
+import { createMoon, drawMoon } from '../engine/moon.js';
 
 const MOON = hex('#e8f0ff');
 const HALO = hex('#8fa6d8');
@@ -34,6 +35,7 @@ let G;
 let COLS = 0, ROWS = 0, ASPECT = 0.6;
 let camX = 0;
 let moonX = 0, moonY = 0, moonR = 0;
+let moon; // baked once in init
 let stars = [];
 const fx = new Float32Array(FLIES);
 const fy = new Float32Array(FLIES);
@@ -60,6 +62,7 @@ export default {
     moonX = COLS * 0.7;
     moonY = ROWS * 0.2;
     moonR = ROWS * 0.08;
+    moon = createMoon(grid, noise, { x: moonX, y: moonY, r: moonR, phase: 0.42, light: Math.PI - 0.35, color: MOON, halo: HALO, haloReach: 3.5, haloK: 0.4 });
 
     stars = [];
     const count = Math.round(COLS * ROWS * 0.008);
@@ -97,7 +100,7 @@ export default {
 };
 
 // a sky that brightens toward the horizon (so black trees stand out), stars and
-// a moon with its halo; at z = 1 they never move with the camera
+// a crescent moon with its halo; at z = 1 they never move with the camera
 function drawSky(grid, t) {
   for (let y = 0; y < ROWS * 0.8; y++) {
     const glow = smoothstep(ROWS * 0.15, ROWS * 0.62, y) * 0.55;
@@ -112,22 +115,7 @@ function drawSky(grid, t) {
     const lum = 0.12 + 0.3 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
     grid.putZ(s.x, s.y, 1, lum > 0.35 ? G.plus : G.dot, STAR[0] * lum, STAR[1] * lum, STAR[2] * lum);
   }
-  const reach = moonR * 3.5;
-  for (let y = Math.floor(moonY - reach); y <= moonY + reach; y++) {
-    for (let x = Math.floor(moonX - reach / ASPECT); x <= moonX + reach / ASPECT; x++) {
-      const d = Math.hypot((x - moonX) * ASPECT, y - moonY) / moonR;
-      if (d < 1) {
-        const lum = 0.55 + 0.3 * Math.sqrt(1 - d * d) - (noise.fbm2(x * 0.3 * ASPECT, y * 0.3, 3) - 0.45) * 0.6;
-        // one glyph everywhere, the maria live in the colour: reads as a smooth disc
-        grid.putZ(x, y, 0.99, G.disc, MOON[0] * lum * 0.75, MOON[1] * lum * 0.75, MOON[2] * lum * 0.8);
-      } else {
-        const h = 0.28 * Math.exp(-(d - 1) * 1.3);
-        if (h < 0.03) continue;
-        const g = rampGlyph(rampSoft, h * 2.4);
-        if (g) grid.putZ(x, y, 0.995, g, HALO[0] * h, HALO[1] * h, HALO[2] * h);
-      }
-    }
-  }
+  drawMoon(grid, moon, 0.99); // far behind every tree
 }
 
 // one layer of pines: each tree is rasterised row by row, branches in saw-tooth tiers

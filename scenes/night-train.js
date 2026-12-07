@@ -7,6 +7,7 @@
 import { RAMPS, compileRamp, rampGlyph, hex } from '../engine/shading.js';
 import { clamp, smoothstep, slopeChar, TAU } from '../engine/math.js';
 import { hash2 } from '../engine/noise.js';
+import { createMoon, drawMoon } from '../engine/moon.js';
 
 const SKY_TOP = hex('#03050f');
 const SKY_LOW = hex('#13234a');
@@ -28,7 +29,7 @@ const POLE_GAP = 46; // cells between telegraph poles
 const STEAM_N = 14;
 
 let noise;
-let rampLeaf, rampSoft, rampFine;
+let rampLeaf, rampSoft;
 let G;
 let COLS = 0, ROWS = 0, ASPECT = 0.6;
 let region; // per cell: 0 window, 1 frame, 2 wall, 3 curtain, 4 table
@@ -36,7 +37,7 @@ let wallLight; // per cell: static lamp light on the interior
 let frameD; // per cell: distance into the frame (for its bevel)
 let wl, wr, wt, wb; // window bounds
 let lampX, lampY;
-let moonX, moonY, moonR;
+let moon; // baked once: it sits at infinity
 let stars = [];
 let cupX, cupY;
 let mtn, hill, ground; // per column: surface rows for this frame
@@ -77,7 +78,6 @@ export default {
     ASPECT = grid.aspect;
     rampLeaf = compileRamp(grid, RAMPS.leaf);
     rampSoft = compileRamp(grid, RAMPS.soft);
-    rampFine = compileRamp(grid, RAMPS.short);
     G = {
       dot: grid.glyph('.'), plus: grid.glyph('+'), at: grid.glyph('@'), bar: grid.glyph('|'), dash: grid.glyph('-'),
       eq: grid.glyph('='), under: grid.glyph('_'), win: grid.glyph('▪') || grid.glyph('o'), block: grid.glyph('█'),
@@ -124,9 +124,8 @@ export default {
       }
     }
 
-    moonX = wl + (wr - wl) * 0.78;
-    moonY = wt + (wb - wt) * 0.2;
-    moonR = (wb - wt) * 0.16;
+    // a waxing crescent, lit from the right and a little from above
+    moon = createMoon(grid, noise, { x: wl + (wr - wl) * 0.78, y: wt + (wb - wt) * 0.2, r: (wb - wt) * 0.16, phase: 0.4, light: 0.35, color: MOON, halo: [MOON[0] * 0.4, MOON[1] * 0.45, MOON[2] * 0.6], haloReach: 3, haloK: 0.5 });
     stars = [];
     const count = Math.round((wr - wl) * (wb - wt) * 0.02);
     for (let i = 0; i < count; i++) stars.push({ x: wl + ((rand() * (wr - wl)) | 0), y: wt + ((rand() * (wb - wt) * 0.6) | 0), ph: rand() * TAU, sp: 0.4 + rand() * 1.4 });
@@ -257,24 +256,7 @@ export default {
       const tw = 0.5 + 0.5 * Math.sin(t * s.sp + s.ph);
       grid.put(s.x, s.y, tw > 0.85 ? G.plus : G.dot, STAR[0] * (0.25 + 0.4 * tw), STAR[1] * (0.25 + 0.4 * tw), STAR[2] * (0.3 + 0.4 * tw));
     }
-    for (let y = Math.floor(moonY - moonR * 3); y <= moonY + moonR * 3; y++) {
-      for (let x = Math.floor(moonX - (moonR * 3) / ASPECT); x <= moonX + (moonR * 3) / ASPECT; x++) {
-        if (x < 0 || y < 0 || x >= COLS || y >= ROWS || region[y * COLS + x] !== 0 || y >= mtn[x]) continue;
-        const dx = (x - moonX) * ASPECT, dy = y - moonY;
-        const d = Math.hypot(dx, dy) / moonR;
-        // a crescent: the disc minus a shifted disc
-        const d2 = Math.hypot(dx + moonR * 0.45, dy - moonR * 0.15) / moonR;
-        if (d < 1 && d2 > 1) {
-          const lum = (0.45 + 0.55 * clamp((d2 - 1) * 2.5)) * (1 - d * d * 0.25);
-          grid.put(x, y, rampGlyph(rampFine, 0.62 + lum * 0.38), MOON[0] * (0.5 + lum * 0.6), MOON[1] * (0.5 + lum * 0.6), MOON[2] * (0.55 + lum * 0.5));
-        } else if (d < 1) {
-          grid.put(x, y, G.dot, 0.06, 0.08, 0.14); // earthshine on the dark side
-        } else if (d < 3) {
-          const h = Math.pow(1 - d / 3, 2) * 0.35;
-          if (h > 0.03) grid.add(x, y, rampGlyph(rampSoft, h * 2), MOON[0] * h * 0.4, MOON[1] * h * 0.45, MOON[2] * h * 0.6);
-        }
-      }
-    }
+    drawMoon(grid, moon, 0, region, mtn); // hidden by the window frame and by the mountains
 
     // telegraph poles rush past; their wires sag from crossarm to crossarm
     const off = (t * SPEED * 0.95) % POLE_GAP;
