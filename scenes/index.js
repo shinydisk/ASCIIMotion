@@ -28,6 +28,8 @@ export const SCENES = [
     blurb: 'The window of a night train: hills, sleeping villages and telegraph poles sliding past at their own speeds.' },
   { id: 'neon-city', title: 'Neon City', phase: 2, file: './neon-city.js',
     blurb: 'A rainy street at night: buzzing neon, umbrellas under the street lamps, a car hissing past, all mirrored on the wet asphalt.' },
+  { id: 'lighthouse', title: 'Lighthouse', phase: 2, file: './lighthouse.js',
+    blurb: 'A lighthouse on a cliff: two beams sweeping through the fog, the moon glittering on the sea, waves bursting on the rocks.' },
   // Phase 3 — 3D
   { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js',
     blurb: 'A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.' },

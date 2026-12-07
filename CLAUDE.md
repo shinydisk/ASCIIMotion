@@ -137,6 +137,8 @@ Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
 - [x] `neon-city` — bonus (user request): rainy street, three parallax planes of buildings, flickering neon signs
       lighting the walls, rain at three depths, streaked reflections on the wet asphalt; street lamps whose cones light
       the rain, pedestrians under umbrellas, a passing car, fire escapes, rooftop tanks, manhole steam
+- [x] `lighthouse` — bonus (user request): a lighthouse on a cliff, two rotating beams scattering in air and fog,
+      moon glitter path on the sea, silver horizon, passing boat, waves bursting on foreground rocks
 
 ### Phase 3 — true 3D
 Goal: projection, z-buffer, lighting, then raymarched SDF scenes.

@@ -115,6 +115,15 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 </p>
 <br />
 
+<p align="center">
+  <img src="showroom/lighthouse.gif" alt="Lighthouse" width="820" />
+</p>
+<p align="center">
+  <b>Lighthouse</b><br />
+  <sub>A lighthouse on a cliff: two beams sweeping through the fog, the moon glittering on the sea, waves bursting on the rocks.</sub>
+</p>
+<br />
+
 ### Phase 3 · 3D
 
 <p align="center">
