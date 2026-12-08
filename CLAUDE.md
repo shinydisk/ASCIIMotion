@@ -124,7 +124,7 @@ Goal: master ramps, colour, noise motion, particles, trails, curves.
 - [x] `string-lights` — `hang()` catenary between posts, bulbs flicker, light pools under them
 - [x] `fireworks` — bonus (user request): shells over a sleeping city, closed-form ballistic sparks with drag,
       trails sampled from the past, flashes lighting smoke and façades, rippled river reflection
-- [ ] `lightning-storm` — second wave (user request): branching bolts grown as a random tree, each flash lighting
+- [x] `lightning-storm` — second wave (user request): branching bolts grown as a random tree, each flash lighting
       the clouds from inside and the plain below, wind-driven rain sheets
 - [ ] `lava-lamp` — second wave: wax blobs as a 2D metaball field merging and splitting, orange/magenta glow on a dark desk
 - [ ] `koi-pond` — second wave: koi gliding under the surface, a simulated ripple height field disturbed by their

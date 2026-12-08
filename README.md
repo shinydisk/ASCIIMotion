@@ -55,6 +55,13 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
       <sub>Shells bursting over a sleeping city — falling trails, lit smoke, a river full of reflections.</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/lightning-storm.gif" alt="Lightning Storm" width="100%" /><br />
+      <b>Lightning Storm</b><br />
+      <sub>A storm over the plain: branching bolts lighting the clouds from inside, rain sheets sweeping past a lone farmhouse.</sub>
+    </td>
+  </tr>
 </table>
 
 ### Phase 2 · 2.5D
@@ -135,7 +142,7 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   </tr>
 </table>
 
-<p align="center"><sub><i>Second wave in progress — next: lightning-storm, lava-lamp, koi-pond, then three more scenes in 2.5D and in 3D (ending with the Cancer constellation).</i></sub></p>
+<p align="center"><sub><i>Second wave in progress — next: lava-lamp, koi-pond, then three more scenes in 2.5D and in 3D (ending with the Cancer constellation).</i></sub></p>
 
 ---
 

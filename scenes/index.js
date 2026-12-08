@@ -17,6 +17,8 @@ export const SCENES = [
     blurb: 'Flickering bulbs on swaying wires, warm pools of light on the lawn.' },
   { id: 'fireworks', title: 'Fireworks', phase: 1, file: './fireworks.js',
     blurb: 'Shells bursting over a sleeping city — falling trails, lit smoke, a river full of reflections.' },
+  { id: 'lightning-storm', title: 'Lightning Storm', phase: 1, file: './lightning-storm.js',
+    blurb: 'A storm over the plain: branching bolts lighting the clouds from inside, rain sheets sweeping past a lone farmhouse.' },
   // Phase 2 — 2.5D
   { id: 'night-forest', title: 'Night Forest', phase: 2, file: './night-forest.js',
     blurb: 'Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.' },
