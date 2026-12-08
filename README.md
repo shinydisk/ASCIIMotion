@@ -61,6 +61,11 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
       <b>Lightning Storm</b><br />
       <sub>A storm over the plain: branching bolts lighting the clouds from inside, rain sheets sweeping past a lone farmhouse.</sub>
     </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/lava-lamp.gif" alt="Lava Lamp" width="100%" /><br />
+      <b>Lava Lamp</b><br />
+      <sub>A lava lamp on a desk at night: wax blobs melting together and tearing apart, the glow tinting the wall and the varnish.</sub>
+    </td>
   </tr>
 </table>
 
@@ -142,7 +147,7 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   </tr>
 </table>
 
-<p align="center"><sub><i>Second wave in progress — next: lava-lamp, koi-pond, then three more scenes in 2.5D and in 3D (ending with the Cancer constellation).</i></sub></p>
+<p align="center"><sub><i>Second wave in progress — next: koi-pond, then three more scenes in 2.5D and in 3D (ending with the Cancer constellation).</i></sub></p>
 
 ---
 

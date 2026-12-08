@@ -19,6 +19,8 @@ export const SCENES = [
     blurb: 'Shells bursting over a sleeping city — falling trails, lit smoke, a river full of reflections.' },
   { id: 'lightning-storm', title: 'Lightning Storm', phase: 1, file: './lightning-storm.js',
     blurb: 'A storm over the plain: branching bolts lighting the clouds from inside, rain sheets sweeping past a lone farmhouse.' },
+  { id: 'lava-lamp', title: 'Lava Lamp', phase: 1, file: './lava-lamp.js',
+    blurb: 'A lava lamp on a desk at night: wax blobs melting together and tearing apart, the glow tinting the wall and the varnish.' },
   // Phase 2 — 2.5D
   { id: 'night-forest', title: 'Night Forest', phase: 2, file: './night-forest.js',
     blurb: 'Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.' },
