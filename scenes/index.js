@@ -40,6 +40,8 @@ export const SCENES = [
     blurb: 'Hundreds of sky lanterns rising at every depth over a mountain lake and a pagoda, mirrored in long warm streaks.' },
   { id: 'volcano', title: 'Volcano', phase: 2, file: './volcano.js',
     blurb: 'A night eruption above a sleeping village: an ash column lit from below, lava bombs, rivers of lava pulsing down the cone.' },
+  { id: 'desert-caravan', title: 'Desert Caravan', phase: 2, file: './desert-caravan.js',
+    blurb: 'A caravan crossing the dunes under a huge rising moon, sand streaming off the crests, a camp fire burning below.' },
   // Phase 3 — 3D
   { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js',
     blurb: 'A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.' },

@@ -122,6 +122,11 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
       <b>Volcano</b><br />
       <sub>A night eruption above a sleeping village: an ash column lit from below, lava bombs, rivers of lava pulsing down the cone.</sub>
     </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/desert-caravan.gif" alt="Desert Caravan" width="100%" /><br />
+      <b>Desert Caravan</b><br />
+      <sub>A caravan crossing the dunes under a huge rising moon, sand streaming off the crests, a camp fire burning below.</sub>
+    </td>
   </tr>
 </table>
 
@@ -164,7 +169,7 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   </tr>
 </table>
 
-<p align="center"><sub><i>Second wave in progress — 2D done; next: desert-caravan, then terrain-flyover, black-hole and the Cancer constellation.</i></sub></p>
+<p align="center"><sub><i>Second wave in progress — 2D and 2.5D done; next: terrain-flyover, black-hole and the Cancer constellation.</i></sub></p>
 
 ---
 
