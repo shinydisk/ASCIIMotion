@@ -124,6 +124,11 @@ Goal: master ramps, colour, noise motion, particles, trails, curves.
 - [x] `string-lights` — `hang()` catenary between posts, bulbs flicker, light pools under them
 - [x] `fireworks` — bonus (user request): shells over a sleeping city, closed-form ballistic sparks with drag,
       trails sampled from the past, flashes lighting smoke and façades, rippled river reflection
+- [ ] `lightning-storm` — second wave (user request): branching bolts grown as a random tree, each flash lighting
+      the clouds from inside and the plain below, wind-driven rain sheets
+- [ ] `lava-lamp` — second wave: wax blobs as a 2D metaball field merging and splitting, orange/magenta glow on a dark desk
+- [ ] `koi-pond` — second wave: koi gliding under the surface, a simulated ripple height field disturbed by their
+      wakes, floating lanterns reflected and wobbling in the water
 
 ### Phase 2 — 2.5D (layers, parallax, depth buffer, composition)
 Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
@@ -140,6 +145,10 @@ Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
       the rain, pedestrians under umbrellas, a passing car, fire escapes, rooftop tanks, manhole steam
 - [x] `lighthouse` — bonus (user request): a lighthouse on a cliff, two rotating beams scattering in air and fog,
       moon glitter path on the sea, silver horizon, passing boat, waves bursting on foreground rocks
+- [ ] `lantern-festival` — second wave: hundreds of sky lanterns rising at many depths over a lake and a temple,
+      warm reflections in the water
+- [ ] `volcano` — second wave: a night eruption, red lava rivers, ash layers lit from below, a village in front
+- [ ] `desert-caravan` — second wave: parallax dunes under a huge moon, camel silhouettes, a camp fire, blowing sand
 
 ### Phase 3 — true 3D
 Goal: projection, z-buffer, lighting, then raymarched SDF scenes.
@@ -153,6 +162,11 @@ Goal: projection, z-buffer, lighting, then raymarched SDF scenes.
       (`codeGroove`), a shiny mirror disco ball turning in the distance, its light spots sweeping the room.
 - [x] `disco-ball` — bonus (user request): a mirror ball alone on black, tiled mirror facets reflecting
       pink and white lights, star glints, spots drifting across the room.
+- [ ] `terrain-flyover` — second wave: heightfield raymarch over mountains, valley fog, the moon mirrored in a lake
+- [ ] `black-hole` — second wave: an accretion disk around a black hole, light bent into the ring above and below
+- [ ] `cancer` — second wave (user request): the Cancer constellation with its stars at their real distances
+      (Acubens, Al Tarf, Asellus Borealis/Australis, Iota, the Beehive M44); the camera leaves the Earth view,
+      the figure falls apart into depth, then comes back together
 
 ## Bilingual overview (EN + FR)
 `docs/OVERVIEW.md` (English) and `docs/OVERVIEW.fr.md` (French) describe the project for humans.

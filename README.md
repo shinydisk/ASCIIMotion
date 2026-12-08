@@ -135,7 +135,7 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   </tr>
 </table>
 
-<p align="center"><sub><i>All three phases are complete — from flat 2D ramps to raymarched 3D.</i></sub></p>
+<p align="center"><sub><i>Second wave in progress — next: lightning-storm, lava-lamp, koi-pond, then three more scenes in 2.5D and in 3D (ending with the Cancer constellation).</i></sub></p>
 
 ---
 
