@@ -84,7 +84,7 @@ _Last updated: 2026-12-08_
 |---|---|---|
 | 0 · Engine | ✅ grid, atlas, bloom, runner, noise, tools, gallery, code panel | — |
 | 1 · 2D | ✅ `fireflies`, `matrix-rain`, `campfire`, `aurora`, `string-lights`, `fireworks`, `lightning-storm`, `lava-lamp`, `koi-pond` | — |
-| 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★, `night-train`, `neon-city`, `lighthouse` | `lantern-festival`, `volcano`, `desert-caravan` |
+| 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★, `night-train`, `neon-city`, `lighthouse`, `lantern-festival` | `volcano`, `desert-caravan` |
 | 3 · 3D | ✅ `shaded-sphere`, `mesh`, `whales` ★, `sdf-room`, `turntable` ★, `disco-ball` | `terrain-flyover`, `black-hole`, `cancer` |
 
 Engine version: **0.4.0** (see the changelog in `CLAUDE.md`).

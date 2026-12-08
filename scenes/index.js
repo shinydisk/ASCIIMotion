@@ -36,6 +36,8 @@ export const SCENES = [
     blurb: 'A rainy street at night: buzzing neon, umbrellas under the street lamps, a car hissing past, all mirrored on the wet asphalt.' },
   { id: 'lighthouse', title: 'Lighthouse', phase: 2, file: './lighthouse.js',
     blurb: 'A lighthouse on a cliff: two beams sweeping through the fog, the moon glittering on the sea, waves bursting on the rocks.' },
+  { id: 'lantern-festival', title: 'Lantern Festival', phase: 2, file: './lantern-festival.js',
+    blurb: 'Hundreds of sky lanterns rising at every depth over a mountain lake and a pagoda, mirrored in long warm streaks.' },
   // Phase 3 — 3D
   { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js',
     blurb: 'A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.' },

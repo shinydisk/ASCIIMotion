@@ -145,7 +145,7 @@ Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
       the rain, pedestrians under umbrellas, a passing car, fire escapes, rooftop tanks, manhole steam
 - [x] `lighthouse` — bonus (user request): a lighthouse on a cliff, two rotating beams scattering in air and fog,
       moon glitter path on the sea, silver horizon, passing boat, waves bursting on foreground rocks
-- [ ] `lantern-festival` — second wave: hundreds of sky lanterns rising at many depths over a lake and a temple,
+- [x] `lantern-festival` — second wave: hundreds of sky lanterns rising at many depths over a lake and a temple,
       warm reflections in the water
 - [ ] `volcano` — second wave: a night eruption, red lava rivers, ash layers lit from below, a village in front
 - [ ] `desert-caravan` — second wave: parallax dunes under a huge moon, camel silhouettes, a camp fire, blowing sand

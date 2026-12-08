@@ -111,6 +111,13 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
       <sub>A lighthouse on a cliff: two beams sweeping through the fog, the moon glittering on the sea, waves bursting on the rocks.</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/lantern-festival.gif" alt="Lantern Festival" width="100%" /><br />
+      <b>Lantern Festival</b><br />
+      <sub>Hundreds of sky lanterns rising at every depth over a mountain lake and a pagoda, mirrored in long warm streaks.</sub>
+    </td>
+  </tr>
 </table>
 
 ### Phase 3 · 3D
@@ -152,7 +159,7 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   </tr>
 </table>
 
-<p align="center"><sub><i>Second wave in progress — 2D done; next: lantern-festival, volcano, desert-caravan, then terrain-flyover, black-hole and the Cancer constellation.</i></sub></p>
+<p align="center"><sub><i>Second wave in progress — 2D done; next: volcano, desert-caravan, then terrain-flyover, black-hole and the Cancer constellation.</i></sub></p>
 
 ---
 
