@@ -20,165 +20,120 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
 
 ### Phase 1 · 2D
 
-<p align="center">
-  <img src="showroom/fireflies.gif" alt="Fireflies" width="820" />
-</p>
-<p align="center">
-  <b>Fireflies</b><br />
-  <sub>Moonlit meadow — swaying grass lit by wandering fireflies.</sub>
-</p>
-<br />
-<p align="center">
-  <img src="showroom/matrix-rain.gif" alt="Matrix Rain" width="820" />
-</p>
-<p align="center">
-  <b>Matrix Rain</b><br />
-  <sub>Glyph streams at three depths — bright heads, living green trails.</sub>
-</p>
-<br />
-<p align="center">
-  <img src="showroom/campfire.gif" alt="Campfire" width="820" />
-</p>
-<p align="center">
-  <b>Campfire</b><br />
-  <sub>Heat-buffer flames, rising embers and a flickering pool of warm light.</sub>
-</p>
-<br />
-<p align="center">
-  <img src="showroom/aurora.gif" alt="Aurora" width="820" />
-</p>
-<p align="center">
-  <b>Aurora</b><br />
-  <sub>Drifting curtains of light over mountains, mirrored in a still lake.</sub>
-</p>
-<br />
-<p align="center">
-  <img src="showroom/string-lights.gif" alt="String Lights" width="820" />
-</p>
-<p align="center">
-  <b>String Lights</b><br />
-  <sub>Flickering bulbs on swaying wires, warm pools of light on the lawn.</sub>
-</p>
-<br />
-
-<p align="center">
-  <img src="showroom/fireworks.gif" alt="Fireworks" width="820" />
-</p>
-<p align="center">
-  <b>Fireworks</b><br />
-  <sub>Shells bursting over a sleeping city — falling trails, lit smoke, a river full of reflections.</sub>
-</p>
-<br />
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/fireflies.gif" alt="Fireflies" width="100%" /><br />
+      <b>Fireflies</b><br />
+      <sub>Moonlit meadow — swaying grass lit by wandering fireflies.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/matrix-rain.gif" alt="Matrix Rain" width="100%" /><br />
+      <b>Matrix Rain</b><br />
+      <sub>Glyph streams at three depths — bright heads, living green trails.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/campfire.gif" alt="Campfire" width="100%" /><br />
+      <b>Campfire</b><br />
+      <sub>Heat-buffer flames, rising embers and a flickering pool of warm light.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/aurora.gif" alt="Aurora" width="100%" /><br />
+      <b>Aurora</b><br />
+      <sub>Drifting curtains of light over mountains, mirrored in a still lake.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/string-lights.gif" alt="String Lights" width="100%" /><br />
+      <b>String Lights</b><br />
+      <sub>Flickering bulbs on swaying wires, warm pools of light on the lawn.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/fireworks.gif" alt="Fireworks" width="100%" /><br />
+      <b>Fireworks</b><br />
+      <sub>Shells bursting over a sleeping city — falling trails, lit smoke, a river full of reflections.</sub>
+    </td>
+  </tr>
+</table>
 
 ### Phase 2 · 2.5D
 
-<p align="center">
-  <img src="showroom/night-forest.gif" alt="Night Forest" width="820" />
-</p>
-<p align="center">
-  <b>Night Forest</b><br />
-  <sub>Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.</sub>
-</p>
-<br />
-<p align="center">
-  <img src="showroom/underwater.gif" alt="Underwater Light" width="820" />
-</p>
-<p align="center">
-  <b>Underwater Light</b><br />
-  <sub>Slanted god rays, a rippling surface, caustics, seaweed and a passing school of fish.</sub>
-</p>
-<br />
-<p align="center">
-  <img src="showroom/treehouse.gif" alt="Treehouse" width="820" />
-</p>
-<p align="center">
-  <b>Treehouse</b><br />
-  <sub>A cherry tree in bloom with a lit cabin, a ladder, string lights and falling petals.</sub>
-</p>
-<br />
-
-<p align="center">
-  <img src="showroom/night-train.gif" alt="Night Train" width="820" />
-</p>
-<p align="center">
-  <b>Night Train</b><br />
-  <sub>The window of a night train: hills, sleeping villages and telegraph poles sliding past at their own speeds.</sub>
-</p>
-<br />
-
-<p align="center">
-  <img src="showroom/neon-city.gif" alt="Neon City" width="820" />
-</p>
-<p align="center">
-  <b>Neon City</b><br />
-  <sub>A rainy street at night: buzzing neon, umbrellas under the street lamps, a car hissing past, all mirrored on the wet asphalt.</sub>
-</p>
-<br />
-
-<p align="center">
-  <img src="showroom/lighthouse.gif" alt="Lighthouse" width="820" />
-</p>
-<p align="center">
-  <b>Lighthouse</b><br />
-  <sub>A lighthouse on a cliff: two beams sweeping through the fog, the moon glittering on the sea, waves bursting on the rocks.</sub>
-</p>
-<br />
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/night-forest.gif" alt="Night Forest" width="100%" /><br />
+      <b>Night Forest</b><br />
+      <sub>Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/underwater.gif" alt="Underwater Light" width="100%" /><br />
+      <b>Underwater Light</b><br />
+      <sub>Slanted god rays, a rippling surface, caustics, seaweed and a passing school of fish.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/treehouse.gif" alt="Treehouse" width="100%" /><br />
+      <b>Treehouse</b><br />
+      <sub>A cherry tree in bloom with a lit cabin, a ladder, string lights and falling petals.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/night-train.gif" alt="Night Train" width="100%" /><br />
+      <b>Night Train</b><br />
+      <sub>The window of a night train: hills, sleeping villages and telegraph poles sliding past at their own speeds.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/neon-city.gif" alt="Neon City" width="100%" /><br />
+      <b>Neon City</b><br />
+      <sub>A rainy street at night: buzzing neon, umbrellas under the street lamps, a car hissing past, all mirrored on the wet asphalt.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/lighthouse.gif" alt="Lighthouse" width="100%" /><br />
+      <b>Lighthouse</b><br />
+      <sub>A lighthouse on a cliff: two beams sweeping through the fog, the moon glittering on the sea, waves bursting on the rocks.</sub>
+    </td>
+  </tr>
+</table>
 
 ### Phase 3 · 3D
 
-<p align="center">
-  <img src="showroom/shaded-sphere.gif" alt="Shaded Sphere" width="820" />
-</p>
-<p align="center">
-  <b>Shaded Sphere</b><br />
-  <sub>A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.</sub>
-</p>
-<br />
-
-<p align="center">
-  <img src="showroom/mesh.gif" alt="Mesh" width="820" />
-</p>
-<p align="center">
-  <b>Mesh</b><br />
-  <sub>A torus knot rasterised triangle by triangle, breathing between flat and smooth shading.</sub>
-</p>
-<br />
-
-<p align="center">
-  <img src="showroom/whales.gif" alt="Whales" width="820" />
-</p>
-<p align="center">
-  <b>Whales</b><br />
-  <sub>Procedural humpbacks in deep blue: a mother and her calf, long pale fins, glowing grooves and trails.</sub>
-</p>
-<br />
-
-<p align="center">
-  <img src="showroom/sdf-room.gif" alt="SDF Room" width="820" />
-</p>
-<p align="center">
-  <b>SDF Room</b><br />
-  <sub>A raymarched room: a swinging bulb, soft shadows, ambient occlusion and moonlight through the window.</sub>
-</p>
-<br />
-
-<p align="center">
-  <img src="showroom/turntable.gif" alt="Turntable" width="820" />
-</p>
-<p align="center">
-  <b>Turntable</b><br />
-  <sub>A raymarched turntable whose record is engraved with its own source code, a disco ball spinning far away.</sub>
-</p>
-<br />
-
-<p align="center">
-  <img src="showroom/disco-ball.gif" alt="Disco Ball" width="820" />
-</p>
-<p align="center">
-  <b>Disco Ball</b><br />
-  <sub>A mirror ball alone in the dark, every tile a tiny mirror flashing pink and white.</sub>
-</p>
-<br />
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/shaded-sphere.gif" alt="Shaded Sphere" width="100%" /><br />
+      <b>Shaded Sphere</b><br />
+      <sub>A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/mesh.gif" alt="Mesh" width="100%" /><br />
+      <b>Mesh</b><br />
+      <sub>A torus knot rasterised triangle by triangle, breathing between flat and smooth shading.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/whales.gif" alt="Whales" width="100%" /><br />
+      <b>Whales</b><br />
+      <sub>Procedural humpbacks in deep blue: a mother and her calf, long pale fins, glowing grooves and trails.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/sdf-room.gif" alt="SDF Room" width="100%" /><br />
+      <b>SDF Room</b><br />
+      <sub>A raymarched room: a swinging bulb, soft shadows, ambient occlusion and moonlight through the window.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/turntable.gif" alt="Turntable" width="100%" /><br />
+      <b>Turntable</b><br />
+      <sub>A raymarched turntable whose record is engraved with its own source code, a disco ball spinning far away.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/disco-ball.gif" alt="Disco Ball" width="100%" /><br />
+      <b>Disco Ball</b><br />
+      <sub>A mirror ball alone in the dark, every tile a tiny mirror flashing pink and white.</sub>
+    </td>
+  </tr>
+</table>
 
 <p align="center"><sub><i>All three phases are complete — from flat 2D ramps to raymarched 3D.</i></sub></p>
 

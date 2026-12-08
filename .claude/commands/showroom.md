@@ -10,17 +10,14 @@ Finalise the scene: $ARGUMENTS
    fewer `--seconds` or a lower `--fps` (min 15).
 3. Extract and look at one frame of the GIF to make sure it recorded correctly
    (or re-run `npm run shot -- <id> --t <start+2>` and compare).
-4. Update `README.md` → section **Showroom**: scenes are listed **one per line**, no tables.
-   Add the scene at the end of its phase, in roadmap order, with exactly this block:
+4. Update `README.md` → section **Showroom**: a mosaic, one `<table>` per phase, **3 scenes per row**.
+   Add the scene at the end of its phase, in roadmap order, as one cell (start a new `<tr>` after 3 cells):
    ```html
-   <p align="center">
-     <img src="showroom/<id>.gif" alt="<Title>" width="820" />
-   </p>
-   <p align="center">
-     <b><Title></b><br />
-     <sub><blurb></sub>
-   </p>
-   <br />
+       <td align="center" valign="top" width="33%">
+         <img src="showroom/<id>.gif" alt="<Title>" width="100%" /><br />
+         <b><Title></b><br />
+         <sub><blurb></sub>
+       </td>
    ```
    Add the same one-line `blurb` to the scene's entry in `scenes/index.js` (the gallery shows it).
    Update the phase's `next: …` line (or remove it when the phase is complete) and make sure no

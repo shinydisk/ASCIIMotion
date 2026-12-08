@@ -102,7 +102,7 @@ After **any** visual change:
 - [ ] `npm run perf -- <id>` OK (≤ 8 ms)
 - [ ] screenshot reviewed at two different times (`--t 2` and `--t 6`)
 - [ ] `npm run gif -- <id>` → `showroom/<id>.gif` under ~8 MB (use `--scale`, shorter clip)
-- [ ] README showroom updated, one scene per line (see `/showroom` command)
+- [ ] README showroom mosaic updated, 3 scenes per row (see `/showroom` command)
 - [ ] `docs/OVERVIEW.md` + `docs/OVERVIEW.fr.md` "Current state" updated
 - [ ] roadmap checkbox below ticked, then one commit: `scene: <id> — <one line>`
 
