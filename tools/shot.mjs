@@ -20,17 +20,19 @@ if (!id) {
 }
 
 const t = args.t ?? 3;
-const { page, errors, close } = await openScene(id, args);
+// start at 0 and simulate up to t (passing t in the URL as well would count it twice)
+const { page, errors, close } = await openScene(id, { ...args, t: undefined });
 try {
   const fps = 60;
   await page.evaluate(([n]) => window.__ascii.step?.(n, 1 / 60), [Math.round(t * fps)]);
   const size = await page.evaluate(() => window.__ascii.size?.());
-  const ms = await page.evaluate(() => window.__ascii.perf?.(60));
 
+  // capture first: measuring perf renders 60 more frames and would move the clock
   const dir = join(ROOT, 'out', 'shots');
   await mkdir(dir, { recursive: true });
   const file = join(dir, `${id}${args.t !== undefined ? `-t${t}` : ''}.png`);
   await page.locator('#screen').screenshot({ path: file });
+  const ms = await page.evaluate(() => window.__ascii.perf?.(60));
 
   console.log(`shot: ${file}`);
   if (size) console.log(`grid: ${size.cols}×${size.rows} cells, ${size.width}×${size.height}px`);
