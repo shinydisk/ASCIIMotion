@@ -66,6 +66,11 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
       <b>Lava Lamp</b><br />
       <sub>A lava lamp on a desk at night: wax blobs melting together and tearing apart, the glow tinting the wall and the varnish.</sub>
     </td>
+    <td align="center" valign="top" width="33%">
+      <img src="showroom/koi-pond.gif" alt="Koi Pond" width="100%" /><br />
+      <b>Koi Pond</b><br />
+      <sub>A koi pond from above at night: fish trailing V-shaped wakes through a simulated ripple field, lanterns bobbing among lily pads.</sub>
+    </td>
   </tr>
 </table>
 
@@ -147,7 +152,7 @@ Every finished scene gets a GIF here, recorded with `npm run gif -- <scene>`.
   </tr>
 </table>
 
-<p align="center"><sub><i>Second wave in progress — next: koi-pond, then three more scenes in 2.5D and in 3D (ending with the Cancer constellation).</i></sub></p>
+<p align="center"><sub><i>Second wave in progress — 2D done; next: lantern-festival, volcano, desert-caravan, then terrain-flyover, black-hole and the Cancer constellation.</i></sub></p>
 
 ---
 

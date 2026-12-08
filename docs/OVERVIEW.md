@@ -83,7 +83,7 @@ _Last updated: 2026-12-08_
 | Phase | Done | Next |
 |---|---|---|
 | 0 · Engine | ✅ grid, atlas, bloom, runner, noise, tools, gallery, code panel | — |
-| 1 · 2D | ✅ `fireflies`, `matrix-rain`, `campfire`, `aurora`, `string-lights`, `fireworks`, `lightning-storm`, `lava-lamp` | `koi-pond` |
+| 1 · 2D | ✅ `fireflies`, `matrix-rain`, `campfire`, `aurora`, `string-lights`, `fireworks`, `lightning-storm`, `lava-lamp`, `koi-pond` | — |
 | 2 · 2.5D | ✅ `night-forest`, `underwater`, `treehouse` ★, `night-train`, `neon-city`, `lighthouse` | `lantern-festival`, `volcano`, `desert-caravan` |
 | 3 · 3D | ✅ `shaded-sphere`, `mesh`, `whales` ★, `sdf-room`, `turntable` ★, `disco-ball` | `terrain-flyover`, `black-hole`, `cancer` |
 

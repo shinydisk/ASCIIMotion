@@ -127,7 +127,7 @@ Goal: master ramps, colour, noise motion, particles, trails, curves.
 - [x] `lightning-storm` — second wave (user request): branching bolts grown as a random tree, each flash lighting
       the clouds from inside and the plain below, wind-driven rain sheets
 - [x] `lava-lamp` — second wave: wax blobs as a 2D metaball field merging and splitting, orange/magenta glow on a dark desk
-- [ ] `koi-pond` — second wave: koi gliding under the surface, a simulated ripple height field disturbed by their
+- [x] `koi-pond` — second wave: koi gliding under the surface, a simulated ripple height field disturbed by their
       wakes, floating lanterns reflected and wobbling in the water
 
 ### Phase 2 — 2.5D (layers, parallax, depth buffer, composition)

@@ -21,6 +21,8 @@ export const SCENES = [
     blurb: 'A storm over the plain: branching bolts lighting the clouds from inside, rain sheets sweeping past a lone farmhouse.' },
   { id: 'lava-lamp', title: 'Lava Lamp', phase: 1, file: './lava-lamp.js',
     blurb: 'A lava lamp on a desk at night: wax blobs melting together and tearing apart, the glow tinting the wall and the varnish.' },
+  { id: 'koi-pond', title: 'Koi Pond', phase: 1, file: './koi-pond.js',
+    blurb: 'A koi pond from above at night: fish trailing V-shaped wakes through a simulated ripple field, lanterns bobbing among lily pads.' },
   // Phase 2 — 2.5D
   { id: 'night-forest', title: 'Night Forest', phase: 2, file: './night-forest.js',
     blurb: 'Five parallax layers of pines, fog banks and fireflies sorted by a depth buffer.' },
