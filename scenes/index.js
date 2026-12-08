@@ -38,6 +38,8 @@ export const SCENES = [
     blurb: 'A lighthouse on a cliff: two beams sweeping through the fog, the moon glittering on the sea, waves bursting on the rocks.' },
   { id: 'lantern-festival', title: 'Lantern Festival', phase: 2, file: './lantern-festival.js',
     blurb: 'Hundreds of sky lanterns rising at every depth over a mountain lake and a pagoda, mirrored in long warm streaks.' },
+  { id: 'volcano', title: 'Volcano', phase: 2, file: './volcano.js',
+    blurb: 'A night eruption above a sleeping village: an ash column lit from below, lava bombs, rivers of lava pulsing down the cone.' },
   // Phase 3 — 3D
   { id: 'shaded-sphere', title: 'Shaded Sphere', phase: 3, file: './shaded-sphere.js',
     blurb: 'A pinhole camera, per-cell normals, a warm orbiting lamp, specular and a soft shadow.' },

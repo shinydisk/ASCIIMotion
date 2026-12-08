@@ -147,7 +147,7 @@ Goal: fake depth with layers and `putZ`, compose complex illustrated scenes.
       moon glitter path on the sea, silver horizon, passing boat, waves bursting on foreground rocks
 - [x] `lantern-festival` — second wave: hundreds of sky lanterns rising at many depths over a lake and a temple,
       warm reflections in the water
-- [ ] `volcano` — second wave: a night eruption, red lava rivers, ash layers lit from below, a village in front
+- [x] `volcano` — second wave: a night eruption, red lava rivers, ash layers lit from below, a village in front
 - [ ] `desert-caravan` — second wave: parallax dunes under a huge moon, camel silhouettes, a camp fire, blowing sand
 
 ### Phase 3 — true 3D
